@@ -10,6 +10,7 @@ Audio is taken from AUDIO_SOURCE with its first AUDIO_SKIP seconds removed.
 COVERS_DIR holds blue.png, maroon.png, purple.png, green.png and blue_book.png (grid crop).
 """
 import math
+import os
 import subprocess
 import sys
 
@@ -33,21 +34,23 @@ SRC, COVERS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 AUDIO_SKIP = 8.0
 DUR = float(subprocess.check_output(
     ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC])) - AUDIO_SKIP
+HOOK = 3.0  # Part 3 hook before the chapters; the source audio starts after it
+DUR += HOOK
 N = int(DUR * FPS)
 
-HOOK_END = 0.0  # no hook: the audio starts on the first booklet
-END_START = 21.0  # chapters are timed to the audio (see start/end)
+HOOK_END = HOOK
+END_START = HOOK + 21.0  # chapters are timed to the audio (see start/end)
 
 # chapter: colour, text colour, number, grade, part, footage pieces [(src_start, src_len)], speed
 CHAPTERS = [
     dict(col=(150, 178, 204), txt=(20, 35, 60), num="01", grade="السادس العلمي", part="الجزء الأول",
-         img="blue.png", grid="blue_book.png", start=0.0, end=4.5),
+         img="blue.png", grid="blue_book.png", start=HOOK + 0.0, end=HOOK + 4.5),
     dict(col=(112, 28, 44), txt=(255, 255, 255), num="02", grade="السادس العلمي", part="الجزء الثاني",
-         img="maroon.png", grid="maroon.png", start=4.5, end=8.6),
+         img="maroon.png", grid="maroon.png", start=HOOK + 4.5, end=HOOK + 8.6),
     dict(col=(104, 36, 168), txt=(255, 255, 255), num="03", grade="السادس الأدبي", part="المنهج كامل",
-         img="purple.png", grid="purple.png", start=8.6, end=14.2),
+         img="purple.png", grid="purple.png", start=HOOK + 8.6, end=HOOK + 14.2),
     dict(col=(24, 118, 98), txt=(255, 255, 255), num="04", grade="السادس العلمي", part="الجزء الثالث",
-         img="green.png", grid="green.png", start=14.2, end=21.0),
+         img="green.png", grid="green.png", start=HOOK + 14.2, end=HOOK + 21.0),
 ]
 
 
@@ -277,29 +280,93 @@ def progress_dots(c, idx, color):
 
 
 # ---------------------------------------------------------------- render
+GREEN = CHAPTERS[3]
+G_SRC = Image.open(f"{COVERS}/{GREEN['img']}").convert("RGB")
+G_TIGHT = G_SRC.crop((38, 28, 366, 452))
+G_BOOK = card(G_TIGHT.resize((820, int(820 * G_TIGHT.height / G_TIGHT.width)), Image.LANCZOS)
+              .filter(ImageFilter.UnsharpMask(2, 80, 2)), border=12, angle=0)
+G_DETAILS = [  # (crop box on the cover, caption)
+    ((128, 18, 322, 170), "ملزمة الرياضيات"),
+    ((150, 172, 322, 306), "السادس العلمي"),
+    ((78, 282, 300, 455), "طبعة 2027"),
+]
+G_DETAIL_IMG = [fit(G_SRC.crop(b), W, int(W * 0.78)).filter(ImageFilter.UnsharpMask(2, 90, 2)) for b, _ in G_DETAILS]
+G_DETAIL_CAP = [text_layer(c, F(84), (255, 255, 255)) for _, c in G_DETAILS]
+L_h_new = text_layer("وصل", F(70), INK)
+L_h_part = text_layer("الجزء الثالث", F(150), YELLOW)
+L_h_sub = text_layer("رياضيات السادس العلمي", F(64), (255, 255, 255))
+GLOW = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(GLOW).ellipse((W / 2 - 620, 300, W / 2 + 620, 1500), fill=GREEN["col"] + (200,))
+GLOW = GLOW.filter(ImageFilter.GaussianBlur(160))
+HITS = [0.22, 1.30, 1.72, 2.14]  # impact times (also used by the hook sound)
+
+
 def render_hook(t):
-    c = Image.new("RGBA", (W, H), PAPER + (255,))
-    pos = [(W * 0.27, 560), (W * 0.73, 560), (W * 0.27, 1250), (W * 0.73, 1250)]
-    for k in range(4):
-        st = 0.1 + k * 0.28
-        if t < st:
-            continue
-        r = get_reader(("hook", k), lambda k=k: Clip([(CHAPTERS[k]["clips"][0][0], 3.5)], 1.0, 440, 640))
-        fr = r.next()
-        tile = Image.new("RGBA", (fr.width + 16, fr.height + 16), CHAPTERS[k]["col"] + (255,))
-        tile.paste(fr, (8, 8))
-        s = back(prog(t, st, 0.4))
-        paste(c, tile, pos[k][0], pos[k][1], 1.0, max(0.01, s))
-    # black band
-    bp = ease(prog(t, 1.35, 0.35))
-    if bp > 0:
-        bw = int(W * bp)
-        ImageDraw.Draw(c).rectangle((W - bw, 720, W, 1090), fill=INK + (255,))
-        paste(c, L_math_big, W / 2 + 200 * (1 - ease(prog(t, 1.5, 0.4))), 845, ease(prog(t, 1.5, 0.4)))
-        paste(c, L_teacher_w, W / 2, 1010, ease(prog(t, 1.8, 0.4)))
-    paste(c, L_count, W / 2, 1750, ease(prog(t, 2.0, 0.3)))
-    paste(c, L_year_hook, W / 2, 125, ease(prog(t, 0.4, 0.4)))
+    c = Image.new("RGBA", (W, H), (10, 22, 20, 255))
+    c.alpha_composite(GLOW)
+    if t < 1.30 or t >= 2.56:
+        # booklet slams in, shakes, then the label
+        if t < 1.30:
+            p = ease(prog(t, 0.0, 0.22))
+            sc = 1.9 - 0.9 * p
+        else:
+            sc = 0.8 + 0.06 * ease(prog(t, 2.56, 0.44))
+        shake = 22 * math.exp(-(t - 0.22) * 9) if t > 0.22 and t < 1.3 else 0
+        dx = shake * math.sin(t * 90)
+        dy = shake * math.cos(t * 77)
+        paste(c, G_BOOK, W / 2 + dx, 830 + dy, ease(prog(t, 0.0, 0.12)), sc * 1.0)
+        if t < 1.30:
+            tp = ease(prog(t, 0.35, 0.25))
+            tag = Image.new("RGBA", (L_h_new.width + 70, L_h_new.height + 36), YELLOW + (255,))
+            tag.alpha_composite(L_h_new, (35, 18))
+            paste(c, tag, W / 2, 250, tp, 0.6 + 0.4 * back(prog(t, 0.35, 0.3)))
+            paste(c, L_h_part, W / 2, 1560, ease(prog(t, 0.5, 0.25)), 1.4 - 0.4 * ease(prog(t, 0.5, 0.25)))
+            paste(c, L_h_sub, W / 2, 1720, ease(prog(t, 0.7, 0.3)))
+    else:
+        # three punch-in close-ups of the cover
+        k = min(2, int((t - 1.30) / 0.42))
+        lt = t - (1.30 + 0.42 * k)
+        img = G_DETAIL_IMG[k]
+        z = 1.12 - 0.12 * ease(lt / 0.42)
+        paste(c, card(img, border=10, angle=(-3, 3, -2)[k]), W / 2, 820, 1.0, z * 0.92)
+        bar_y = 1500
+        ImageDraw.Draw(c).rectangle((0, bar_y - 80, W, bar_y + 80), fill=INK + (255,))
+        ImageDraw.Draw(c).rectangle((0, bar_y + 70, W, bar_y + 80), fill=YELLOW + (255,))
+        paste(c, G_DETAIL_CAP[k], W / 2 + 120 * (1 - ease(lt / 0.2)), bar_y, ease(lt / 0.12))
+    for h in HITS:
+        if h <= t < h + 0.12:
+            c.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(170 * (1 - (t - h) / 0.12)))))
     return c
+
+
+def hook_sound(path):
+    sr = 44100
+    n = int(sr * HOOK)
+    t = np.arange(n) / sr
+    out = np.zeros(n)
+    rng = np.random.default_rng(3)
+    # riser into the first slam
+    e = int(HITS[0] * sr)
+    out[:e] += 0.25 * np.linspace(0, 1, e) ** 2 * np.convolve(rng.standard_normal(e), np.ones(6) / 6, "same")
+    for h in HITS:
+        s = int(h * sr)
+        L = min(n - s, int(0.7 * sr))
+        tt = np.arange(L) / sr
+        f = 40 + 140 * np.exp(-tt * 25)
+        out[s:s + L] += 0.9 * np.exp(-tt * 6) * np.sin(2 * np.pi * np.cumsum(f) / sr)
+        nl = min(n - s, int(0.15 * sr))
+        out[s:s + nl] += 0.3 * rng.standard_normal(nl) * np.exp(-np.arange(nl) / sr * 30)
+    # whoosh into the wipe
+    s = int(2.55 * sr)
+    L = n - s
+    out[s:] += 0.35 * np.sin(np.linspace(0, np.pi, L)) * np.convolve(rng.standard_normal(L), np.ones(10) / 10, "same")
+    out = np.tanh(out * 1.2) * 0.8
+    import wave
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 
 def render_chapter(idx, lt, t):
@@ -393,10 +460,17 @@ if __name__ == "__main__":
             readers.clear()
             render(int(float(ts) * FPS)).save(f"{OUT}_{ts}.jpg", quality=85)
         sys.exit(0)
+    hook_wav, mix_wav = OUT + ".hook.wav", OUT + ".mix.wav"
+    hook_sound(hook_wav)
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(AUDIO_SKIP), "-i", SRC, "-i", hook_wav, "-filter_complex",
+         f"[0:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,afade=t=in:d=0.15[m];"
+         f"[1:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:{HOOK},apad=whole_dur={HOOK}[h];"
+         f"[h][m]concat=n=2:v=0:a=1,atrim=0:{DUR:.3f},"
+         f"afade=t=out:st={DUR - 1.0:.2f}:d=1.0[a]", "-map", "[a]", mix_wav], check=True)
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-         "-r", str(FPS), "-i", "-", "-ss", str(AUDIO_SKIP), "-i", SRC, "-map", "0:v", "-map", "1:a",
-         "-af", f"afade=t=in:d=0.2,afade=t=out:st={DUR - 1.0:.2f}:d=1.0",
+         "-r", str(FPS), "-i", "-", "-i", mix_wav, "-map", "0:v", "-map", "1:a",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     for i in range(N):
@@ -405,4 +479,6 @@ if __name__ == "__main__":
             print(f"frame {i}/{N}", flush=True)
     ff.stdin.close()
     ff.wait()
+    os.remove(hook_wav)
+    os.remove(mix_wav)
     print("done", OUT)
