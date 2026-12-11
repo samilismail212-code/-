@@ -34,21 +34,20 @@ DUR = float(subprocess.check_output(
 N = int(DUR * FPS)
 
 HOOK_END = 3.0
-CH_LEN = 6.5
-END_START = HOOK_END + 4 * CH_LEN  # 29.0
+END_START = 29.0  # chapters are timed to the original audio (see start/end)
 
 # chapter: colour, text colour, number, grade, part, footage pieces [(src_start, src_len)], speed
 CHAPTERS = [
     dict(col=(150, 178, 204), txt=(20, 35, 60), num="01", grade="السادس العلمي", part="الجزء الأول",
-         clips=[(9.0, 3.0), (29.2, 1.2)], speed=0.65),
+         clips=[(9.0, 3.0), (29.2, 1.2)], speed=0.65, start=3.0, end=9.5),
     dict(col=(112, 28, 44), txt=(255, 255, 255), num="02", grade="السادس العلمي", part="الجزء الثاني",
-         clips=[(12.8, 3.4), (32.6, 3.0)], speed=1.0),
-    dict(col=(24, 118, 98), txt=(255, 255, 255), num="03", grade="السادس العلمي", part="الجزء الثالث",
-         clips=[(0.4, 6.6)], speed=1.0),
-    dict(col=(104, 36, 168), txt=(255, 255, 255), num="04", grade="السادس الأدبي", part="المنهج كامل",
-         clips=[(17.0, 4.8)], speed=0.75),
+         clips=[(12.8, 3.4), (32.6, 3.0)], speed=0.9, start=9.5, end=16.6),
+    dict(col=(104, 36, 168), txt=(255, 255, 255), num="03", grade="السادس الأدبي", part="المنهج كامل",
+         clips=[(17.0, 4.8)], speed=0.84, start=16.6, end=22.3),
+    dict(col=(24, 118, 98), txt=(255, 255, 255), num="04", grade="السادس العلمي", part="الجزء الثالث",
+         clips=[(0.4, 6.6)], speed=1.0, start=22.3, end=29.0),
 ]
-STILL_T = [10.5, 15.0, 3.0, 20.5]  # clean cover frame per chapter
+STILL_T = [10.5, 15.0, 20.5, 3.0]  # clean cover frame per chapter
 
 
 def font(path, size):
@@ -289,10 +288,10 @@ def render_chapter(idx, lt, t):
     ch = CHAPTERS[idx]
     c = ch["bg"].copy()
     # big outline number drifting up
-    paste(c, ch["L_num"], 60, 40 - 40 * prog(lt, 0, CH_LEN), ease(prog(lt, 0.05, 0.4)), anchor="l")
+    paste(c, ch["L_num"], 60, 40 - 40 * prog(lt, 0, ch["end"] - ch["start"]), ease(prog(lt, 0.05, 0.4)), anchor="l")
     r = get_reader(("ch", idx), lambda: Clip(ch["clips"], ch["speed"]))
     fr = r.next()
-    zoom = 1.0 + 0.06 * prog(lt, 0, CH_LEN)
+    zoom = 1.0 + 0.06 * prog(lt, 0, ch["end"] - ch["start"])
     if zoom != 1:
         zw, zh = int(CARD_W / zoom), int(CARD_H / zoom)
         fr = fr.crop(((CARD_W - zw) // 2, (CARD_H - zh) // 2, (CARD_W - zw) // 2 + zw, (CARD_H - zh) // 2 + zh)
@@ -359,11 +358,12 @@ def render(i):
         c = render_hook(t)
         wipe(c, CHAPTERS[0]["col"], prog(t, HOOK_END - 0.4, 0.4))
     elif t < END_START:
-        idx = int((t - HOOK_END) // CH_LEN)
-        lt = t - HOOK_END - idx * CH_LEN
+        idx = next(k for k, ch in enumerate(CHAPTERS) if t < ch["end"])
+        lt = t - CHAPTERS[idx]["start"]
+        ln = CHAPTERS[idx]["end"] - CHAPTERS[idx]["start"]
         c = render_chapter(idx, lt, t)
         nxt = CHAPTERS[idx + 1]["col"] if idx < 3 else PAPER
-        wipe(c, nxt, prog(lt, CH_LEN - 0.4, 0.4))
+        wipe(c, nxt, prog(lt, ln - 0.4, 0.4))
     else:
         c = render_end(t - END_START, t)
     return c.convert("RGB")
