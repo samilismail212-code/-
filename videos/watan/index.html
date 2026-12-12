@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow:hidden}body{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Cairo;background:#0b1f1a;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#14503f 0%,#0b1f1a 60%,#06120f 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(212,175,55,.08) 2px,transparent 2px);background-size:120px 120px}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px;opacity:0}
+.tag{font-size:40px;font-weight:700;color:#0b1f1a;background:#d4af37;padding:8px 40px;border-radius:60px}
+.h1{font-size:150px;font-weight:900;line-height:1.15;text-align:center}
+.h2{font-size:78px;font-weight:800;text-align:center;line-height:1.3}
+.gold{color:#f1cf5b}
+.sub{font-size:52px;font-weight:600;text-align:center;opacity:.9;line-height:1.5}
+.bar{height:10px;background:linear-gradient(90deg,#ce1126,#fff,#007a3d);border-radius:10px;width:0}
+.item{display:flex;align-items:center;gap:30px;width:100%;background:rgba(255,255,255,.07);border:2px solid rgba(212,175,55,.35);border-radius:28px;padding:26px 36px;margin:14px 0;font-size:50px;font-weight:700}
+.num{flex:0 0 90px;height:90px;border-radius:50%;background:#d4af37;color:#0b1f1a;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;margin-top:50px}
+.card{background:linear-gradient(160deg,rgba(212,175,55,.22),rgba(255,255,255,.05));border:2px solid rgba(212,175,55,.5);border-radius:30px;padding:40px 20px;text-align:center;font-size:48px;font-weight:800;line-height:1.3}
+.card .ic{font-size:70px;display:block;margin-bottom:10px;font-family:'Noto Color Emoji'}
+.plot{position:absolute;border:4px solid #d4af37;background:rgba(212,175,55,.12);border-radius:8px}
+.foot{position:absolute;bottom:60px;left:60px;right:60px;text-align:center;font-size:26px;opacity:.6}
+.chip{display:inline-block;margin:14px;padding:22px 44px;border-radius:70px;background:rgba(255,255,255,.1);border:2px solid #d4af37;font-size:52px;font-weight:700}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="plots" style="position:absolute;inset:0;overflow:hidden"></div>
+
+<!-- S1 -->
+<div class="scene" id="s1">
+  <div class="tag a" data-a="0.3">مبادرة سكنية وطنية</div>
+  <div class="h1 a" data-a="0.6" style="margin-top:40px">مبادرة<br><span class="gold">وطن</span></div>
+  <div class="bar" id="bar1" style="margin:40px 0"></div>
+  <div class="h2 a" data-a="1.6">أكثر من <span class="gold" id="cnt">0</span><br>قطعة أرض سكنية</div>
+  <div class="sub a" data-a="2.6" style="margin-top:40px">فمن هم المشمولون بالتوزيع؟</div>
+</div>
+
+<!-- S2 -->
+<div class="scene" id="s2">
+  <div class="tag a" data-a="0.2">الشروط الأساسية</div>
+  <div class="h2 a" data-a="0.4" style="margin:30px 0 40px">من يحق له التقديم؟</div>
+  <div class="item a" data-a="1.0"><div class="num">١</div>عراقي الجنسية</div>
+  <div class="item a" data-a="1.6"><div class="num">٢</div>مكتمل السن القانونية</div>
+  <div class="item a" data-a="2.2"><div class="num">٣</div>لا يملك سكناً مسجلاً باسمه</div>
+  <div class="item a" data-a="2.8"><div class="num">٤</div>لم يستفد من مبادرات سابقة</div>
+</div>
+
+<!-- S3 -->
+<div class="scene" id="s3">
+  <div class="tag a" data-a="0.2">أولوية ونقاط إضافية</div>
+  <div class="h2 a" data-a="0.4" style="margin-top:30px">الفئات <span class="gold">المشمولة</span></div>
+  <div class="cards">
+    <div class="card a" data-a="1.0"><span class="ic">🕊️</span>ذوو الشهداء</div>
+    <div class="card a" data-a="1.5"><span class="ic">🤍</span>الأرامل</div>
+    <div class="card a" data-a="2.0"><span class="ic">👩</span>المطلقات</div>
+    <div class="card a" data-a="2.5"><span class="ic">🧒</span>الأيتام</div>
+    <div class="card a" data-a="3.0"><span class="ic">⛓️</span>السجناء السياسيون</div>
+    <div class="card a" data-a="3.5"><span class="ic">🩺</span>ذوو الأمراض المزمنة</div>
+    <div class="card a" data-a="4.0"><span class="ic">♿</span>ذوو الإعاقة</div>
+    <div class="card a" data-a="4.5"><span class="ic">🤝</span>المشمولون بالرعاية الاجتماعية</div>
+  </div>
+</div>
+
+<!-- S4 -->
+<div class="scene" id="s4">
+  <div class="tag a" data-a="0.2">توضيح مهم</div>
+  <div style="font-size:200px;font-family:'Noto Color Emoji'" class="a" data-a="0.5">🏘️</div>
+  <div class="h2 a" data-a="0.9" style="margin-top:20px">ساكنو <span class="gold">الأراضي الزراعية</span><br>و<span class="gold">العشوائيات</span></div>
+  <div class="item a" data-a="1.8" style="margin-top:50px;justify-content:center;background:rgba(0,122,61,.35);border-color:#2ecc71">✅ يحق لهم التقديم</div>
+  <div class="sub a" data-a="2.6" style="margin-top:30px">والسكن فيها لا يمنع التقديم،<br>بل يُحتسب ضمن معايير المفاضلة</div>
+</div>
+
+<!-- S5 -->
+<div class="scene" id="s5">
+  <div class="tag a" data-a="0.2">نظام النقاط</div>
+  <div class="h2 a" data-a="0.4" style="margin:30px 0 50px">كيف تُرتَّب <span class="gold">الأولوية</span>؟</div>
+  <div class="a" data-a="1.0"><span class="chip">العمر</span><span class="chip">دخل الأسرة</span></div>
+  <div class="a" data-a="1.6"><span class="chip">عدد أفراد الأسرة</span></div>
+  <div class="a" data-a="2.2"><span class="chip">الانتماء إلى الشرائح المشمولة</span></div>
+  <div class="sub a" data-a="3.0" style="margin-top:50px">هذه معايير للمفاضلة<br>وليست شروطاً لقبول الطلب</div>
+</div>
+
+<!-- S6 -->
+<div class="scene" id="s6">
+  <div class="tag a" data-a="0.2">طريقة التقديم</div>
+  <div style="font-size:180px;font-family:'Noto Color Emoji'" class="a" data-a="0.5">📱</div>
+  <div class="h2 a" data-a="0.9">عبر تطبيق <span class="gold">مبادرة وطن</span></div>
+  <div class="item a" data-a="1.7" style="margin-top:40px">🆓&nbsp; التقديم مجاني</div>
+  <div class="item a" data-a="2.2">🪪&nbsp; البطاقة الوطنية + بطاقة السكن</div>
+  <div class="item a" data-a="2.7" style="font-size:44px">👴&nbsp; المتقاعدون والعمال المضمونون عبر منصة التقاعد والضمان الاجتماعي</div>
+  <div class="item a" data-a="3.3" style="background:rgba(206,17,38,.3);border-color:#ff5c6c">⚠️&nbsp; احذر الروابط المزيفة</div>
+</div>
+
+<!-- S7 -->
+<div class="scene" id="s7">
+  <div class="h1 a" data-a="0.3">وطن</div>
+  <div class="bar" id="bar7" style="margin:30px 0"></div>
+  <div class="h2 a" data-a="1.0">بيتٌ لكل عائلة</div>
+  <div class="sub a" data-a="1.8" style="margin-top:40px;font-size:42px">تابعوا القنوات الرسمية للمبادرة<br>لمعرفة مواعيد التقديم والضوابط النهائية</div>
+</div>
+
+<div class="foot">المعلومات وفق تصريحات لجنة حصر وتهيئة الأراضي — يُرجى التحقق من المصادر الرسمية</div>
+
+<script>
+const SC=[['s1',0,7],['s2',7,14],['s3',14,23.5],['s4',23.5,30.5],['s5',30.5,37],['s6',37,45],['s7',45,50]];
+const DUR=50;
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.7;x=x-1;return 1+(c+1)*x*x*x+c*x*x};
+// plots
+const P=document.getElementById('plots');const plots=[];
+for(let i=0;i<14;i++){const d=document.createElement('div');d.className='plot';
+ const w=120+((i*53)%140),h=90+((i*37)%120);
+ d.style.width=w+'px';d.style.height=h+'px';d.style.left=((i*197)%960)+'px';d.style.top=(80+(i*263)%1760)+'px';
+ P.appendChild(d);plots.push(d)}
+function render(t){
+ document.getElementById('grid').style.backgroundPosition=`${(t*12)%120}px ${(t*20)%120}px`;
+ plots.forEach((p,i)=>{const k=cl((t-0.1*i)/1.2);p.style.opacity=0.35*eo(k)*(0.6+0.4*Math.sin(t*0.8+i));p.style.transform=`scale(${0.4+0.6*eo(k)}) rotate(${Math.sin(t*0.3+i)*6}deg)`});
+ for(const [id,a,b] of SC){
+  const el=document.getElementById(id);const lt=t-a;
+  const fin=cl(lt/0.4), fout=cl((b-t)/0.4);
+  const vis=(t>=a&&t<b)?Math.min(fin,fout):0;
+  el.style.opacity=vis;el.style.transform=`scale(${1+0.05*(1-fout)})`;
+  el.querySelectorAll('.a').forEach(e=>{const k=cl((lt-parseFloat(e.dataset.a))/0.6);const s=back(k);
+   e.style.opacity=k;e.style.transform=`translateY(${(1-eo(k))*60}px) scale(${0.85+0.15*s})`});
+ }
+ const k1=eo(cl((t-1.6)/2.2));document.getElementById('cnt').textContent=Math.round(k1*1000000).toLocaleString('ar-IQ');
+ document.getElementById('bar1').style.width=(eo(cl((t-1.2)/1))*600)+'px';
+ document.getElementById('bar7').style.width=(eo(cl((t-45.6)/1))*500)+'px';
+}
+window.render=render;window.DUR=DUR;render(0);
+</script></body></html>
