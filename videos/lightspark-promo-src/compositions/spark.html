@@ -1,0 +1,74 @@
+<template id="spark-template">
+  <div data-composition-id="spark" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage" id="spark-top" style="top:300px">
+      <div class="kicker" id="spark-k"><span class="num">04</span> / Built on Spark</div>
+      <div class="head" id="spark-h" style="margin-top:36px"><span class="w"><span>Bitcoin.</span></span><br/><span class="w"><span class="hl">Instant.</span></span><br/><span class="w"><span>Self-custodial.</span></span></div>
+    </div>
+
+    <div class="stage" id="sp-vis" style="top:730px">
+      <div class="card">
+        <div class="lbl">WALLET BALANCE</div>
+        <div class="bal"><span class="b">₿</span><span id="sp-bal">0.00000000</span></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+
+    <style>
+
+[data-composition-id="spark"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); }
+[data-composition-id="spark"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(61,107,255,0.28), rgba(61,107,255,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="spark"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0.05em 0.08em; margin:0 -0.05em -0.08em; }
+[data-composition-id="spark"] .w > span { display:inline-block; }
+[data-composition-id="spark"] .kicker { font-family:var(--font-mono); font-size:30px; letter-spacing:0.18em; color:var(--spark); text-transform:uppercase; }
+[data-composition-id="spark"] .head { font-weight:900; font-size:112px; line-height:0.94; letter-spacing:-0.045em; }
+[data-composition-id="spark"] .head .hl { color:var(--accent); }
+[data-composition-id="spark"] .stage { position:absolute; left:140px; right:230px; }
+[data-composition-id="spark"] .stage.c { left:190px; right:230px; text-align:center; }
+
+[data-composition-id="spark"] .num { color: var(--ink); }
+
+[data-composition-id="spark"] .head { font-size: 100px; }
+[data-composition-id="spark"] .card { border-radius:40px; padding:46px 50px; background:linear-gradient(140deg, rgba(61,107,255,0.35), rgba(255,255,255,0.04)); border:2px solid rgba(143,176,255,0.35); }
+[data-composition-id="spark"] .lbl { font-family:var(--font-mono); font-size:28px; letter-spacing:0.14em; color:var(--spark); }
+[data-composition-id="spark"] .bal { margin-top:20px; font-weight:700; font-size:80px; letter-spacing:-0.03em; font-variant-numeric: tabular-nums; }
+[data-composition-id="spark"] .bal .b { color:#f7a93b; margin-right:12px; }
+[data-composition-id="spark"] .bars { display:flex; gap:12px; align-items:flex-end; height:90px; margin-top:24px; }
+[data-composition-id="spark"] .bars i { flex:1; height:100%; background:var(--accent); border-radius:8px; transform-origin:bottom center; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="spark"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#spark-k'), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0);
+tl.fromTo($('#spark-top'), { scale: 1.06, transformOrigin: 'left top' }, { scale: 1, duration: 0.6, ease: 'expo.out' }, 0);
+rise('#spark-h .w', 0.02, 0.07);
+
+tl.fromTo($('#sp-vis'), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' }, 0.3);
+const bal = { v: 0 };
+tl.to(bal, { v: 0.25, duration: 1.0, ease: 'power2.out', onUpdate: () => {
+  document.querySelector($('#sp-bal')).textContent = bal.v.toFixed(8);
+} }, 0.5);
+tl.fromTo($('.bars i'), { scaleY: 0.05 }, { scaleY: i => 0.25 + 0.075 * i, duration: 0.5, ease: 'expo.out', stagger: 0.05 }, 0.55);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["spark"] = tl;
+      })();
+    </script>
+  </div>
+</template>

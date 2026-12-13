@@ -1,0 +1,70 @@
+<template id="rails-template">
+  <div data-composition-id="rails" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage" id="rails-top" style="top:300px">
+      <div class="kicker" id="rails-k"><span class="num">02</span> / One integration</div>
+      <div class="head" id="rails-h" style="margin-top:36px"><span class="w"><span>One</span></span> <span class="w"><span>API.</span></span><br/><span class="w"><span class="hl">Every</span></span> <span class="w"><span>rail.</span></span></div>
+    </div>
+
+    <div class="stage" id="rail-vis" style="top:660px">
+      <div class="chip" id="rail-c0"><b>USD</b><span>Fiat</span></div>
+<div class="chip" id="rail-c1"><b>USDC</b><span>Stablecoin</span></div>
+<div class="chip" id="rail-c2"><b>BTC</b><span>Bitcoin</span></div>
+<div class="chip" id="rail-c3"><b>MXN</b><span>Local rails</span></div>
+      <div class="code" id="rail-code"><span class="m">POST</span> /grid/transfers <span class="c">→ 200 OK</span></div>
+    </div>
+
+
+    <style>
+
+[data-composition-id="rails"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); }
+[data-composition-id="rails"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(61,107,255,0.28), rgba(61,107,255,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="rails"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0.05em 0.08em; margin:0 -0.05em -0.08em; }
+[data-composition-id="rails"] .w > span { display:inline-block; }
+[data-composition-id="rails"] .kicker { font-family:var(--font-mono); font-size:30px; letter-spacing:0.18em; color:var(--spark); text-transform:uppercase; }
+[data-composition-id="rails"] .head { font-weight:900; font-size:112px; line-height:0.94; letter-spacing:-0.045em; }
+[data-composition-id="rails"] .head .hl { color:var(--accent); }
+[data-composition-id="rails"] .stage { position:absolute; left:140px; right:230px; }
+[data-composition-id="rails"] .stage.c { left:190px; right:230px; text-align:center; }
+
+[data-composition-id="rails"] .num { color: var(--ink); }
+
+[data-composition-id="rails"] .chip { display:flex; align-items:baseline; justify-content:space-between; padding:22px 36px; margin-bottom:18px; border-radius:28px; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.1); }
+[data-composition-id="rails"] .chip b { font-size:60px; font-weight:900; letter-spacing:-0.03em; }
+[data-composition-id="rails"] .chip span { font-family:var(--font-mono); font-size:30px; color:var(--dim); letter-spacing:0.08em; }
+[data-composition-id="rails"] #rail-c2 { border-color: var(--accent); background: rgba(61,107,255,0.14); }
+[data-composition-id="rails"] .code { margin-top:30px; font-family:var(--font-mono); font-size:31px; color:var(--ink); }
+[data-composition-id="rails"] .code .m { color:var(--spark); }
+[data-composition-id="rails"] .code .c { color:var(--ok); }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="rails"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#rails-k'), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0);
+tl.fromTo($('#rails-top'), { scale: 1.06, transformOrigin: 'left top' }, { scale: 1, duration: 0.6, ease: 'expo.out' }, 0);
+rise('#rails-h .w', 0.02, 0.07);
+
+[0, 1, 2, 3].forEach(i => tl.fromTo($('#rail-c' + i), { opacity: 0, x: i % 2 ? 120 : -120 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.35 + i * 0.18));
+tl.fromTo($('#rail-code'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.95);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["rails"] = tl;
+      })();
+    </script>
+  </div>
+</template>

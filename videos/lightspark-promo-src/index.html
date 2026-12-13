@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LS Display"; src: url("assets/fonts/InterDisplay-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "LS Display"; src: url("assets/fonts/InterDisplay-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "LS Display"; src: url("assets/fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+      @font-face { font-family: "LS Display"; src: url("assets/fonts/InterDisplay-Medium.otf"); font-weight: 500; }
+      @font-face { font-family: "LS Mono"; src: url("assets/fonts/JetBrainsMono-Medium.ttf"); font-weight: 500; }
+      :root {
+        --ground: #06070b;
+        --ink: #f4f4f0;
+        --dim: #8a8f9c;
+        --accent: #3d6bff;
+        --spark: #8fb0ff;
+        --ok: #3ddc97;
+        --font-display: "LS Display", sans-serif;
+        --font-mono: "LS Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 1080px; height: 1920px; position: relative; font-family: var(--font-display); color: var(--ink); }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div id="s-hook" class="scene clip" data-track-kind="graphics" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-turn" class="scene clip" data-track-kind="graphics" data-composition-id="turn" data-composition-src="compositions/turn.html" data-start="2" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-logo" class="scene clip" data-track-kind="graphics" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="4" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-payouts" class="scene clip" data-track-kind="graphics" data-composition-id="payouts" data-composition-src="compositions/payouts.html" data-start="6" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-rails" class="scene clip" data-track-kind="graphics" data-composition-id="rails" data-composition-src="compositions/rails.html" data-start="8" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-uma" class="scene clip" data-track-kind="graphics" data-composition-id="uma" data-composition-src="compositions/uma.html" data-start="10" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-spark" class="scene clip" data-track-kind="graphics" data-composition-id="spark" data-composition-src="compositions/spark.html" data-start="12" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-always" class="scene clip" data-track-kind="graphics" data-composition-id="always" data-composition-src="compositions/always.html" data-start="14" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-end" class="scene clip" data-track-kind="graphics" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="16" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="20" data-track-index="3" data-volume="0.72" data-fade-out="0.4"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="20" data-track-index="4" data-volume="0.9"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 20);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

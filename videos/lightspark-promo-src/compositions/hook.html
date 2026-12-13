@@ -1,0 +1,73 @@
+<template id="hook-template">
+  <div data-composition-id="hook" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage" id="hook-copy" style="top:460px">
+      <div class="kicker" id="hook-k">International transfer</div>
+      <div class="head" id="hook-h1" style="margin-top:40px"><span class="w"><span>Still</span></span> <span class="w"><span>waiting</span></span></div>
+      <div class="head dimh" id="hook-h2"><span class="w"><span>3–5</span></span> <span class="w"><span>days?</span></span></div>
+    </div>
+    <div class="stage" id="hook-ui" style="top:1040px">
+      <div class="row"><span class="mono">STATUS</span><span class="mono pend" id="hook-status">PENDING</span></div>
+      <div class="track"><div class="fill" id="hook-fill"></div></div>
+      <div class="row"><span class="mono">ETA</span><span class="mono" id="hook-eta">72:00:00</span></div>
+    </div>
+
+    <style>
+
+[data-composition-id="hook"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); }
+[data-composition-id="hook"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(61,107,255,0.28), rgba(61,107,255,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="hook"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0.05em 0.08em; margin:0 -0.05em -0.08em; }
+[data-composition-id="hook"] .w > span { display:inline-block; }
+[data-composition-id="hook"] .kicker { font-family:var(--font-mono); font-size:30px; letter-spacing:0.18em; color:var(--spark); text-transform:uppercase; }
+[data-composition-id="hook"] .head { font-weight:900; font-size:112px; line-height:0.94; letter-spacing:-0.045em; }
+[data-composition-id="hook"] .head .hl { color:var(--accent); }
+[data-composition-id="hook"] .stage { position:absolute; left:140px; right:230px; }
+[data-composition-id="hook"] .stage.c { left:190px; right:230px; text-align:center; }
+
+
+[data-composition-id="hook"] .dimh { color: var(--dim); }
+[data-composition-id="hook"] .row { display:flex; justify-content:space-between; }
+[data-composition-id="hook"] .mono { font-family:var(--font-mono); font-size:30px; letter-spacing:0.12em; color:var(--dim); }
+[data-composition-id="hook"] .pend { color:#ffb547; }
+[data-composition-id="hook"] .track { height:14px; border-radius:7px; background:rgba(255,255,255,0.08); margin:28px 0; overflow:hidden; }
+[data-composition-id="hook"] .fill { height:100%; width:100%; background:linear-gradient(90deg,#ffb547,#ff7a45); transform-origin:left center; }
+[data-composition-id="hook"] .bg { background: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="hook"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#hook-k'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.02);
+rise('#hook-h1 .w', 0.05, 0.12);
+rise('#hook-h2 .w', 0.75, 0.1);
+tl.fromTo($('#hook-ui'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.25);
+tl.fromTo($('#hook-fill'), { scaleX: 0.02 }, { scaleX: 0.14, duration: 1.6, ease: 'power1.out' }, 0.3);
+tl.fromTo($('#hook-h2'), { scale: 1.12, transformOrigin: 'left center' }, { scale: 1, duration: 0.5, ease: 'expo.out' }, 1.35);
+tl.to($('#hook-h2'), { color: '#ff7a45', duration: 0.1 }, 1.35);
+const eta = { v: 259200 };
+tl.to(eta, { v: 259140, duration: 1.9, ease: 'none', onUpdate: () => {
+  const s = Math.round(eta.v), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  document.querySelector($('#hook-eta')).textContent = [h, m, ss].map(n => String(n).padStart(2, '0')).join(':');
+} }, 0.1);
+tl.to($('#hook-copy'), { x: -14, duration: 0.04, ease: 'none', yoyo: true, repeat: 3 }, 1.35);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>

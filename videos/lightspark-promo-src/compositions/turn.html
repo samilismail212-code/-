@@ -1,0 +1,58 @@
+<template id="turn-template">
+  <div data-composition-id="turn" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage c" id="turn-copy" style="top:620px">
+      <div class="head big" id="turn-h"><span class="w"><span>Not</span></span><br/><span class="w"><span>anymore.</span></span></div>
+    </div>
+    <div id="turn-bolt-wrap"><svg viewBox="0 0 64 96" class="bolt"><path d="M38 0 L6 54 H30 L22 96 L58 38 H34 Z" fill="currentColor"/></svg></div>
+    <div id="turn-flash"></div>
+
+    <style>
+
+[data-composition-id="turn"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); }
+[data-composition-id="turn"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(61,107,255,0.28), rgba(61,107,255,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="turn"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0.05em 0.08em; margin:0 -0.05em -0.08em; }
+[data-composition-id="turn"] .w > span { display:inline-block; }
+[data-composition-id="turn"] .kicker { font-family:var(--font-mono); font-size:30px; letter-spacing:0.18em; color:var(--spark); text-transform:uppercase; }
+[data-composition-id="turn"] .head { font-weight:900; font-size:112px; line-height:0.94; letter-spacing:-0.045em; }
+[data-composition-id="turn"] .head .hl { color:var(--accent); }
+[data-composition-id="turn"] .stage { position:absolute; left:140px; right:230px; }
+[data-composition-id="turn"] .stage.c { left:190px; right:230px; text-align:center; }
+
+
+[data-composition-id="turn"] .big { font-size: 150px; }
+[data-composition-id="turn"] #turn-bolt-wrap { position:absolute; left:390px; top:560px; width:300px; height:450px; color:var(--ink); opacity:0; }
+[data-composition-id="turn"] .bolt { width:100%; height:100%; filter: drop-shadow(0 0 40px rgba(143,176,255,0.9)); }
+[data-composition-id="turn"] #turn-flash { position:absolute; inset:0; background:#fff; opacity:0; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="turn"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#turn-h'), { scale: 1.35 }, { scale: 1, duration: 0.5, ease: 'expo.out' }, 0);
+tl.fromTo($('#turn-h .w > span'), { yPercent: 110 }, { yPercent: 0, duration: 0.35, ease: 'expo.out', stagger: 0.12 }, 0);
+tl.fromTo($('.bg'), { opacity: 0.2 }, { opacity: 1, duration: 1.8, ease: 'power2.in' }, 0);
+tl.to($('#turn-copy'), { scale: 0.86, opacity: 0.0, duration: 0.35, ease: 'power3.in' }, 1.45);
+tl.fromTo($('#turn-bolt-wrap'), { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2)' }, 1.6);
+tl.fromTo($('#turn-flash'), { opacity: 0 }, { opacity: 1, duration: 0.1, ease: 'power2.in' }, 1.88);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["turn"] = tl;
+      })();
+    </script>
+  </div>
+</template>
