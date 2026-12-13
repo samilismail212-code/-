@@ -1,0 +1,4 @@
+output/.*hf-transaction*/
+output/work-*/
+watan-motion/.hyperframes/
+node_modules/

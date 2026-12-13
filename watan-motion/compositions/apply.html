@@ -1,0 +1,55 @@
+<template id="apply-template">
+  <div data-composition-id="apply" data-width="1080" data-height="1920" data-duration="13.5">
+    <style>
+  @font-face { font-family:"EmojiF"; src: local("Noto Color Emoji"); }
+  [data-composition-id="apply"] { position:absolute; inset:0; width:1080px; height:1920px; font-family:"Cairo","EmojiF",sans-serif; direction:rtl; color:#fff; }
+  [data-composition-id="apply"] .wrap { position:absolute; left:150px; right:150px; top:230px; bottom:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; }
+  [data-composition-id="apply"] .pill { background:linear-gradient(180deg,#f0d060,#d4ae35); color:#1b2a12; font-weight:700; font-size:34px; padding:8px 36px 12px; border-radius:60px; box-shadow:0 10px 40px rgba(232,197,71,.25); }
+  [data-composition-id="apply"] .h1 { font-weight:900; font-size:66px; line-height:1.25; text-align:center; }
+  [data-composition-id="apply"] .gold { color:#e8c547; }
+  [data-composition-id="apply"] .row { width:100%; display:flex; align-items:center; gap:28px; padding:20px 28px; border-radius:24px; background:rgba(255,255,255,.06); border:2px solid rgba(232,197,71,.28); font-size:38px; font-weight:700; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+  [data-composition-id="apply"] .ico { font-family:"EmojiF"; font-size:44px; line-height:1; }
+
+  [data-composition-id="apply"] .phone { width:140px; height:240px; border-radius:30px; background:#111; border:8px solid #2b2b2b; padding:18px 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-content:start; box-shadow:0 30px 60px rgba(0,0,0,.4); }
+  [data-composition-id="apply"] .app { height:26px; border-radius:9px; }
+  [data-composition-id="apply"] .list { width:100%; display:flex; flex-direction:column; gap:18px; }
+  [data-composition-id="apply"] .row { font-size:34px; line-height:1.45; }
+  [data-composition-id="apply"] .warn { background:rgba(200,16,46,.28); border-color:#ef4444; }
+</style>
+
+    <div class="wrap">
+      <div class="pill">طريقة التقديم</div>
+      <div class="phone"><div class="app" style="background:#e8c547"></div><div class="app" style="background:#1f9d55"></div><div class="app" style="background:#c8102e"></div><div class="app" style="background:#3b82f6"></div><div class="app" style="background:#e8c547"></div><div class="app" style="background:#a855f7"></div><div class="app" style="background:#1f9d55"></div><div class="app" style="background:#f97316"></div><div class="app" style="background:#3b82f6"></div></div>
+      <div class="h1">عبر تطبيق <span class="gold">مبادرة وطن</span></div>
+      <div class="list">
+        <div class="row" id="a0"><div class="ico">🆓</div><div>التقديم مجاني</div></div>
+        <div class="row" id="a1"><div class="ico">🪪</div><div>البطاقة الوطنية + بطاقة السكن</div></div>
+        <div class="row" id="a2"><div class="ico">👴</div><div>المتقاعدون والعمال المضمونون عبر منصة التقاعد والضمان الاجتماعي</div></div>
+        <div class="row warn" id="a3"><div class="ico">⚠️</div><div>احذر الروابط المزيفة</div></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const S = '[data-composition-id="apply"] ';
+        const q = (s) => S + s;
+        const tl = gsap.timeline({ paused: true });
+        const D = 13.5;
+        tl.from(q(".pill"), { y: -60, opacity: 0, scale: 0.6, duration: 0.6, ease: "back.out(2)" }, 0.2);
+        tl.from(q(".phone"), { y: 200, opacity: 0, rotation: -20, duration: 0.9, ease: "back.out(1.6)" }, 0.4);
+        tl.to(q(".phone"), { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.4);
+        tl.from(q(".h1"), { y: 60, opacity: 0, filter: "blur(12px)", duration: 0.8, ease: "power3.out" }, 0.8);
+        tl.from(q("#a0"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 1.2);
+        tl.from(q("#a1"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 2.5);
+        tl.from(q("#a2"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 5.2);
+        tl.from(q("#a3"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 8.6);
+        tl.to(q("#a3"), { x: 14, duration: 0.07, yoyo: true, repeat: 7, ease: "none" }, 9.3);
+        tl.fromTo(q("#a3"), { boxShadow: "0 0 0 0 rgba(239,68,68,.6)" }, { boxShadow: "0 0 0 30px rgba(239,68,68,0)", duration: 1.0, ease: "power2.out" }, 9.3);
+
+        tl.to(q(".wrap"), { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, D - 0.55);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["apply"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,60 @@
+<template id="conditions-template">
+  <div data-composition-id="conditions" data-width="1080" data-height="1920" data-duration="11.6">
+    <style>
+  @font-face { font-family:"EmojiF"; src: local("Noto Color Emoji"); }
+  [data-composition-id="conditions"] { position:absolute; inset:0; width:1080px; height:1920px; font-family:"Cairo","EmojiF",sans-serif; direction:rtl; color:#fff; }
+  [data-composition-id="conditions"] .wrap { position:absolute; left:150px; right:150px; top:230px; bottom:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; }
+  [data-composition-id="conditions"] .pill { background:linear-gradient(180deg,#f0d060,#d4ae35); color:#1b2a12; font-weight:700; font-size:34px; padding:8px 36px 12px; border-radius:60px; box-shadow:0 10px 40px rgba(232,197,71,.25); }
+  [data-composition-id="conditions"] .h1 { font-weight:900; font-size:66px; line-height:1.25; text-align:center; }
+  [data-composition-id="conditions"] .gold { color:#e8c547; }
+  [data-composition-id="conditions"] .row { width:100%; display:flex; align-items:center; gap:28px; padding:20px 28px; border-radius:24px; background:rgba(255,255,255,.06); border:2px solid rgba(232,197,71,.28); font-size:38px; font-weight:700; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+  [data-composition-id="conditions"] .ico { font-family:"EmojiF"; font-size:44px; line-height:1; }
+
+  [data-composition-id="conditions"] .badge { width:64px; height:64px; flex:none; border-radius:50%; background:#e8c547; color:#1b2a12; font-weight:900; font-size:38px; display:flex; align-items:center; justify-content:center; }
+  [data-composition-id="conditions"] .tick { margin-right:auto; color:#4ade80; font-size:50px; font-weight:900; }
+  [data-composition-id="conditions"] .list { width:100%; display:flex; flex-direction:column; gap:28px; margin-top:20px; }
+</style>
+
+    <div class="wrap">
+      <div class="pill">الشروط الأساسية</div>
+      <div class="h1">من يحق له <span class="gold">التقديم؟</span></div>
+      <div class="list">
+      <div class="row" id="c1"><div class="badge">١</div><div>عراقي الجنسية</div><div class="tick">✓</div></div>
+      <div class="row" id="c2"><div class="badge">٢</div><div>مكتمل السن القانونية</div><div class="tick">✓</div></div>
+      <div class="row" id="c3"><div class="badge">٣</div><div>لا يملك سكناً مسجلاً باسمه</div><div class="tick">✓</div></div>
+      <div class="row" id="c4"><div class="badge">٤</div><div>لم يستفد من مبادرات سابقة</div><div class="tick">✓</div></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const S = '[data-composition-id="conditions"] ';
+        const q = (s) => S + s;
+        const tl = gsap.timeline({ paused: true });
+        const D = 11.6;
+        tl.from(q(".pill"), { y: -60, opacity: 0, scale: 0.6, duration: 0.6, ease: "back.out(2)" }, 0.2);
+        tl.from(q(".h1"), { y: 60, opacity: 0, filter: "blur(12px)", duration: 0.8, ease: "power3.out" }, 0.4);
+        tl.from(q("#c1"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.7);
+        tl.from(q("#c1 .badge"), { scale: 0, rotation: -180, duration: 0.6, ease: "back.out(2)" }, 0.7+0.15);
+        tl.from(q("#c1 .tick"), { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(3)" }, 0.7+0.9);
+        tl.to(q("#c1"), { borderColor: "rgba(232,197,71,.8)", duration: 0.3 }, 0.7+0.2).to(q("#c1"), { borderColor: "rgba(232,197,71,.28)", duration: 0.8 }, 0.7+1.0);
+        tl.from(q("#c2"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 3.6);
+        tl.from(q("#c2 .badge"), { scale: 0, rotation: -180, duration: 0.6, ease: "back.out(2)" }, 3.6+0.15);
+        tl.from(q("#c2 .tick"), { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(3)" }, 3.6+0.9);
+        tl.to(q("#c2"), { borderColor: "rgba(232,197,71,.8)", duration: 0.3 }, 3.6+0.2).to(q("#c2"), { borderColor: "rgba(232,197,71,.28)", duration: 0.8 }, 3.6+1.0);
+        tl.from(q("#c3"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 7.8);
+        tl.from(q("#c3 .badge"), { scale: 0, rotation: -180, duration: 0.6, ease: "back.out(2)" }, 7.8+0.15);
+        tl.from(q("#c3 .tick"), { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(3)" }, 7.8+0.9);
+        tl.to(q("#c3"), { borderColor: "rgba(232,197,71,.8)", duration: 0.3 }, 7.8+0.2).to(q("#c3"), { borderColor: "rgba(232,197,71,.28)", duration: 0.8 }, 7.8+1.0);
+        tl.from(q("#c4"), { x: -140, opacity: 0, duration: 0.6, ease: "power3.out" }, 9.3);
+        tl.from(q("#c4 .badge"), { scale: 0, rotation: -180, duration: 0.6, ease: "back.out(2)" }, 9.3+0.15);
+        tl.from(q("#c4 .tick"), { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(3)" }, 9.3+0.9);
+        tl.to(q("#c4"), { borderColor: "rgba(232,197,71,.8)", duration: 0.3 }, 9.3+0.2).to(q("#c4"), { borderColor: "rgba(232,197,71,.28)", duration: 0.8 }, 9.3+1.0);
+
+        tl.to(q(".wrap"), { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, D - 0.55);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["conditions"] = tl;
+      })();
+    </script>
+  </div>
+</template>

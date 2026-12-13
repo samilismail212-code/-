@@ -1,0 +1,50 @@
+<template id="priority-template">
+  <div data-composition-id="priority" data-width="1080" data-height="1920" data-duration="8.6">
+    <style>
+  @font-face { font-family:"EmojiF"; src: local("Noto Color Emoji"); }
+  [data-composition-id="priority"] { position:absolute; inset:0; width:1080px; height:1920px; font-family:"Cairo","EmojiF",sans-serif; direction:rtl; color:#fff; }
+  [data-composition-id="priority"] .wrap { position:absolute; left:150px; right:150px; top:230px; bottom:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; }
+  [data-composition-id="priority"] .pill { background:linear-gradient(180deg,#f0d060,#d4ae35); color:#1b2a12; font-weight:700; font-size:34px; padding:8px 36px 12px; border-radius:60px; box-shadow:0 10px 40px rgba(232,197,71,.25); }
+  [data-composition-id="priority"] .h1 { font-weight:900; font-size:66px; line-height:1.25; text-align:center; }
+  [data-composition-id="priority"] .gold { color:#e8c547; }
+  [data-composition-id="priority"] .row { width:100%; display:flex; align-items:center; gap:28px; padding:20px 28px; border-radius:24px; background:rgba(255,255,255,.06); border:2px solid rgba(232,197,71,.28); font-size:38px; font-weight:700; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+  [data-composition-id="priority"] .ico { font-family:"EmojiF"; font-size:44px; line-height:1; }
+
+  [data-composition-id="priority"] .list { width:100%; display:flex; flex-direction:column; gap:30px; margin-top:20px; }
+  [data-composition-id="priority"] .nm { width:290px; flex:none; }
+  [data-composition-id="priority"] .bar { flex:1; height:26px; border-radius:13px; background:rgba(255,255,255,.1); overflow:hidden; }
+  [data-composition-id="priority"] .fill { width:100%; height:100%; background:linear-gradient(270deg,#e8c547,#b8932a); transform-origin:right center; }
+</style>
+
+    <div class="wrap">
+      <div class="pill">نظام النقاط</div>
+      <div class="h1">كيف تُرتَّب <span class="gold">الأولوية؟</span></div>
+      <div class="list">
+        <div class="row f" id="f0"><div class="ico">🎂</div><div class="nm">العمر</div><div class="bar"><div class="fill" id="b0"></div></div></div>
+        <div class="row f" id="f1"><div class="ico">💰</div><div class="nm">دخل الأسرة</div><div class="bar"><div class="fill" id="b1"></div></div></div>
+        <div class="row f" id="f2"><div class="ico">👨‍👩‍👧‍👦</div><div class="nm">عدد أفراد الأسرة</div><div class="bar"><div class="fill" id="b2"></div></div></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const S = '[data-composition-id="priority"] ';
+        const q = (s) => S + s;
+        const tl = gsap.timeline({ paused: true });
+        const D = 8.6;
+        tl.from(q(".pill"), { y: -60, opacity: 0, scale: 0.6, duration: 0.6, ease: "back.out(2)" }, 0.2);
+        tl.from(q(".h1"), { y: 60, opacity: 0, filter: "blur(12px)", duration: 0.8, ease: "power3.out" }, 0.4);
+        tl.from(q("#f0"), { y: 80, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.7);
+        tl.fromTo(q("#b0"), { scaleX: 0 }, { scaleX: 0.78, duration: 1.2, ease: "power3.out" }, 0.7+0.3);
+        tl.from(q("#f1"), { y: 80, opacity: 0, duration: 0.6, ease: "power3.out" }, 4.5);
+        tl.fromTo(q("#b1"), { scaleX: 0 }, { scaleX: 0.55, duration: 1.2, ease: "power3.out" }, 4.5+0.3);
+        tl.from(q("#f2"), { y: 80, opacity: 0, duration: 0.6, ease: "power3.out" }, 6.6);
+        tl.fromTo(q("#b2"), { scaleX: 0 }, { scaleX: 0.92, duration: 1.2, ease: "power3.out" }, 6.6+0.3);
+
+        tl.to(q(".wrap"), { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, D - 0.55);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["priority"] = tl;
+      })();
+    </script>
+  </div>
+</template>
