@@ -1,0 +1,74 @@
+<template id="hook-template">
+  <div data-composition-id="hook" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage" id="hook-copy" style="top:440px">
+      <div class="kicker" id="hook-k">أزمة السكن</div>
+      <div class="head" id="hook-h1" style="margin-top:24px"><span class="w"><span>سنوات</span></span> <span class="w"><span>بالإيجار</span></span></div>
+      <div class="head warnh" id="hook-h2"><span class="w"><span>والبيت</span></span> <span class="w"><span>حلم؟</span></span></div>
+    </div>
+    <div class="stage" id="hook-ui" style="top:1040px">
+      <div class="row"><span class="lab">الحالة</span><span class="lab pend">قيد الانتظار</span></div>
+      <div class="track"><div class="fill" id="hook-fill"></div></div>
+      <div class="row"><span class="lab">أيام الانتظار</span><span class="lab num" id="hook-days">3,640</span></div>
+    </div>
+
+    <style>
+
+[data-composition-id="hook"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); direction:rtl; }
+[data-composition-id="hook"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(31,178,107,0.24), rgba(31,178,107,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="hook"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0.08em 0.06em 0.22em; margin:-0.08em -0.06em -0.22em; }
+[data-composition-id="hook"] .w > span { display:inline-block; }
+[data-composition-id="hook"] .kicker { font-weight:700; font-size:36px; color:var(--spark); }
+[data-composition-id="hook"] .kicker .num { color:var(--ink); }
+[data-composition-id="hook"] .head { font-weight:900; font-size:98px; line-height:1.15; }
+[data-composition-id="hook"] .hl { color:var(--accent); }
+[data-composition-id="hook"] .stage { position:absolute; left:140px; right:210px; text-align:right; }
+[data-composition-id="hook"] .stage.c { left:160px; right:210px; text-align:center; }
+
+
+[data-composition-id="hook"] .warnh { color: var(--dim); }
+[data-composition-id="hook"] .row { display:flex; justify-content:space-between; }
+[data-composition-id="hook"] .lab { font-weight:700; font-size:34px; color:var(--dim); }
+[data-composition-id="hook"] .num { direction:ltr; font-variant-numeric: tabular-nums; }
+[data-composition-id="hook"] .pend { color:#ffb547; }
+[data-composition-id="hook"] .track { height:14px; border-radius:7px; background:rgba(255,255,255,0.08); margin:26px 0; overflow:hidden; }
+[data-composition-id="hook"] .fill { height:100%; width:100%; background:linear-gradient(270deg,#ffb547,#ff7a45); transform-origin:right center; }
+[data-composition-id="hook"] .bg { background: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="hook"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#hook-k'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.02);
+rise('#hook-h1 .w', 0.05, 0.14);
+rise('#hook-h2 .w', 0.75, 0.12);
+tl.fromTo($('#hook-ui'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.25);
+tl.fromTo($('#hook-fill'), { scaleX: 0.02 }, { scaleX: 0.12, duration: 1.6, ease: 'power1.out' }, 0.3);
+tl.fromTo($('#hook-h2'), { scale: 1.12, transformOrigin: 'right center' }, { scale: 1, duration: 0.5, ease: 'expo.out' }, 1.35);
+tl.to($('#hook-h2'), { color: '#ff7a45', duration: 0.1 }, 1.35);
+const d = { v: 3640 };
+tl.to(d, { v: 3652, duration: 1.8, ease: 'none', onUpdate: () => {
+  document.querySelector($('#hook-days')).textContent = Math.round(d.v).toLocaleString('en-US');
+} }, 0.1);
+tl.to($('#hook-copy'), { x: 14, duration: 0.04, ease: 'none', yoyo: true, repeat: 3 }, 1.35);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>

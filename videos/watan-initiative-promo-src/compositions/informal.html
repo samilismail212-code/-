@@ -1,0 +1,65 @@
+<template id="informal-template">
+  <div data-composition-id="informal" data-width="1080" data-height="1920" data-duration="2">
+    <div class="bg"></div>
+
+    <div class="stage" id="informal-top" style="top:300px">
+      <div class="kicker" id="informal-k"><span class="num">02</span> / سكن زراعي أو عشوائيات؟</div>
+      <div class="head" id="informal-h" style="margin-top:20px"><span class="w"><span>يحق</span></span> <span class="w"><span>لك</span></span><br/><span class="w"><span class="hl">التقديم</span></span> <span class="w"><span class="hl">أيضاً.</span></span></div>
+    </div>
+
+    <div class="stage" id="inf-vis" style="top:720px">
+      <div class="chip" id="inf-c0"><b>سكن على أرض زراعية</b><i>✓</i></div>
+      <div class="chip" id="inf-c1"><b>سكن في العشوائيات</b><i>✓</i></div>
+      <div class="note" id="inf-note">يُحتسب ضمن نقاط المفاضلة</div>
+    </div>
+
+
+    <style>
+
+[data-composition-id="informal"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); direction:rtl; }
+[data-composition-id="informal"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(31,178,107,0.24), rgba(31,178,107,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="informal"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0.08em 0.06em 0.22em; margin:-0.08em -0.06em -0.22em; }
+[data-composition-id="informal"] .w > span { display:inline-block; }
+[data-composition-id="informal"] .kicker { font-weight:700; font-size:36px; color:var(--spark); }
+[data-composition-id="informal"] .kicker .num { color:var(--ink); }
+[data-composition-id="informal"] .head { font-weight:900; font-size:98px; line-height:1.15; }
+[data-composition-id="informal"] .hl { color:var(--accent); }
+[data-composition-id="informal"] .stage { position:absolute; left:140px; right:210px; text-align:right; }
+[data-composition-id="informal"] .stage.c { left:160px; right:210px; text-align:center; }
+
+
+[data-composition-id="informal"] .chip { display:flex; align-items:center; justify-content:space-between; padding:28px 40px; margin-bottom:22px; border-radius:30px; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.12); }
+[data-composition-id="informal"] .chip b { font-weight:800; font-size:54px; }
+[data-composition-id="informal"] .chip i { font-style:normal; font-weight:900; font-size:52px; color:var(--accent); }
+[data-composition-id="informal"] .note { margin-top:22px; font-weight:700; font-size:38px; color:var(--sand); }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="informal"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 2, ease: 'none' }, 0);
+
+
+tl.fromTo($('#informal-k'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0);
+tl.fromTo($('#informal-top'), { scale: 1.06, transformOrigin: 'right top' }, { scale: 1, duration: 0.6, ease: 'expo.out' }, 0);
+rise('#informal-h .w', 0.02, 0.07);
+
+[0, 1].forEach(i => tl.fromTo($('#inf-c' + i), { opacity: 0, x: i ? -120 : 120 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.3 + i * 0.2));
+tl.fromTo($('#inf-note'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.7);
+
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["informal"] = tl;
+      })();
+    </script>
+  </div>
+</template>
