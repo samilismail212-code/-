@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-arabic-900-normal.woff2"); font-weight: 900; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-arabic-800-normal.woff2"); font-weight: 800; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-arabic-700-normal.woff2"); font-weight: 700; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-arabic-500-normal.woff2"); font-weight: 500; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-latin-900-normal.woff2"); font-weight: 900 800; unicode-range: U+0000-00FF, U+2010-2027, U+2190-21FF, U+2713; }
+      @font-face { font-family: "WT"; src: url("assets/fonts/cairo-latin-700-normal.woff2"); font-weight: 500 700; unicode-range: U+0000-00FF, U+2010-2027, U+2190-21FF, U+2713; }
+      :root {
+        --ground: #07090a;
+        --ink: #f5f3ee;
+        --dim: #8f978f;
+        --accent: #1fb26b;
+        --spark: #7fe0ad;
+        --sand: #e7c27d;
+        --warn: #ff8a4c;
+        --font-display: "WT", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 1080px; height: 1920px; position: relative; font-family: var(--font-display); color: var(--ink); direction: rtl; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1080" data-height="1920">
+      <div id="s-hook" class="scene clip" data-track-kind="graphics" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-turn" class="scene clip" data-track-kind="graphics" data-composition-id="turn" data-composition-src="compositions/turn.html" data-start="3.6" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-title" class="scene clip" data-track-kind="graphics" data-composition-id="title" data-composition-src="compositions/title.html" data-start="5.6" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-core" class="scene clip" data-track-kind="graphics" data-composition-id="core" data-composition-src="compositions/core.html" data-start="10.6" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-informal" class="scene clip" data-track-kind="graphics" data-composition-id="informal" data-composition-src="compositions/informal.html" data-start="14.6" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-priority" class="scene clip" data-track-kind="graphics" data-composition-id="priority" data-composition-src="compositions/priority.html" data-start="19.6" data-duration="7.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-para" class="scene clip" data-track-kind="graphics" data-composition-id="para" data-composition-src="compositions/para.html" data-start="27.1" data-duration="3.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s-end" class="scene clip" data-track-kind="graphics" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="30.6" data-duration="5.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="36" data-track-index="3" data-volume="0.14" data-fade-out="1.0"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="36" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0.3" data-duration="32.7" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 36);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

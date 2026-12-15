@@ -1,0 +1,70 @@
+<template id="priority-template">
+  <div data-composition-id="priority" data-width="1080" data-height="1920" data-duration="7.5">
+    <div class="bg"></div>
+
+    <div class="stage" id="priority-top" style="top:300px">
+      <div class="kicker" id="priority-k"><span class="num">03</span> / نقاط إضافية في المفاضلة</div>
+      <div class="head" id="priority-h" style="margin-top:20px"><span class="w"><span>أولوية</span></span><br/><span class="w"><span class="hl">للأكثر</span></span> <span class="w"><span class="hl">حاجة</span></span></div>
+    </div>
+
+    <div class="stage" id="pr-vis" style="top:680px">
+      <div class="grid"><div class="g" id="pr-g0"><span class="plus">+</span>الأرامل</div>
+<div class="g" id="pr-g1"><span class="plus">+</span>المطلقات</div>
+<div class="g" id="pr-g2"><span class="plus">+</span>الأيتام</div>
+<div class="g" id="pr-g3"><span class="plus">+</span>ذوو الأمراض المزمنة</div>
+<div class="g" id="pr-g4"><span class="plus">+</span>ذوو الشهداء</div>
+<div class="g" id="pr-g5"><span class="plus">+</span>السجناء السياسيون</div></div>
+    </div>
+
+
+    <style>
+
+[data-composition-id="priority"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); direction:rtl; }
+[data-composition-id="priority"] .bg { position:absolute; inset:-10%;
+  background:
+    radial-gradient(60% 40% at 50% 46%, rgba(31,178,107,0.24), rgba(31,178,107,0) 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1.5px, transparent 1.6px) 0 0/36px 36px; }
+[data-composition-id="priority"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0.08em 0.06em 0.22em; margin:-0.08em -0.06em -0.22em; }
+[data-composition-id="priority"] .w > span { display:inline-block; }
+[data-composition-id="priority"] .kicker { font-weight:700; font-size:36px; color:var(--spark); }
+[data-composition-id="priority"] .kicker .num { color:var(--ink); }
+[data-composition-id="priority"] .head { font-weight:900; font-size:98px; line-height:1.15; }
+[data-composition-id="priority"] .hl { color:var(--accent); }
+[data-composition-id="priority"] .stage { position:absolute; left:140px; right:210px; text-align:right; }
+[data-composition-id="priority"] .stage.c { left:160px; right:210px; text-align:center; }
+
+
+[data-composition-id="priority"] .grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+[data-composition-id="priority"] .g { display:flex; align-items:center; gap:18px; min-height:128px; padding:18px 24px; border-radius:30px; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.12); font-weight:800; font-size:36px; line-height:1.25; }
+[data-composition-id="priority"] .plus { flex:none; width:58px; height:58px; border-radius:50%; background:var(--sand); color:var(--ground); font-weight:900; font-size:44px; line-height:58px; text-align:center; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="priority"]';
+const $ = s => R + ' ' + s;
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: stagger || 0.06 }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.08 }, { scale: 1, duration: 7.5, ease: 'none' }, 0);
+
+
+tl.fromTo($('#priority-k'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0);
+tl.fromTo($('#priority-top'), { scale: 1.06, transformOrigin: 'right top' }, { scale: 1, duration: 0.6, ease: 'expo.out' }, 0);
+rise('#priority-h .w', 0.02, 0.07);
+
+for (let i = 0; i < 6; i++) {
+  const t = [1.0, 1.7, 2.4, 3.5, 5.0, 6.0][i];
+  tl.fromTo($('#pr-g' + i), { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)' }, t);
+}
+tl.fromTo($('#priority-top'), { y: 0 }, { y: -8, duration: 6.7, ease: 'none' }, 0.6);
+
+        tl.set({}, {}, 7.5);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["priority"] = tl;
+      })();
+    </script>
+  </div>
+</template>
