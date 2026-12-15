@@ -245,22 +245,26 @@ tl.to([$('#para-top'), $('#pa-vis')], { opacity: 0, duration: 0.12, ease: 'power
 # 8. END CARD 16-20 ---------------------------------------------------------
 scene("endcard", 5.4, f"""
     <div id="end-ring"></div>
-    <div class="stage c" id="end-logo" style="top:330px">{LOGO}</div>
-    <div class="stage c" id="end-tag" style="top:680px">
+    <div class="stage c" id="end-logo" style="top:300px">{LOGO}</div>
+    <div class="stage c" id="end-tag" style="top:580px">
       <div class="tag">{words("أرض سكنية مجانية")}<br/>{hl("لكل عائلة مستحقة.")}</div>
     </div>
-    <div class="stage c" id="end-cta" style="top:930px">
+    <div class="stage c" id="end-cta" style="top:780px">
       <div class="pill">قدّم عبر المنصة الرسمية</div>
+      <div class="office" id="end-office"><span class="ol">التقديم متوفر لدى</span><span class="on">مكتب القيثارة</span></div>
       <div class="caps">قرار مجلس الوزراء رقم 332 لسنة 2026<br/>المحافظات خارج إقليم كردستان</div>
     </div>
     <div id="end-flash"></div>
 """, """
 $R .logo { display:flex; flex-direction:column; align-items:center; }
-$R .pre { font-weight:700; font-size:52px; color:var(--dim); line-height:1.1; }
-$R .name { font-weight:900; font-size:180px; line-height:1.0; text-shadow:0 0 60px rgba(31,178,107,0.55); }
+$R .pre { font-weight:700; font-size:46px; color:var(--dim); line-height:1.1; }
+$R .name { font-weight:900; font-size:150px; line-height:1.0; text-shadow:0 0 60px rgba(31,178,107,0.55); }
 $R .tag { font-weight:900; font-size:64px; line-height:1.3; }
 $R .pill { display:inline-block; padding:24px 50px; border-radius:90px; background:var(--accent); color:#04150c; font-weight:800; font-size:46px; box-shadow:0 20px 70px rgba(31,178,107,0.45); }
-$R .caps { margin-top:40px; font-weight:700; font-size:32px; line-height:1.6; color:var(--dim); }
+$R .office { display:flex; flex-direction:column; align-items:center; margin:26px auto 0; padding:16px 40px; border-radius:32px; background:rgba(231,194,125,0.12); border:2px solid rgba(231,194,125,0.6); }
+$R .ol { font-weight:700; font-size:36px; color:var(--ink); }
+$R .on { font-weight:900; font-size:70px; line-height:1.25; color:var(--sand); }
+$R .caps { margin-top:22px; font-weight:700; font-size:30px; line-height:1.45; color:var(--dim); }
 $R #end-flash { position:absolute; inset:0; background:#fff; }
 $R #end-ring { position:absolute; left:65px; top:120px; width:900px; height:900px; border-radius:50%; border:3px solid rgba(127,224,173,0.6); }
 """, """
@@ -269,7 +273,8 @@ tl.fromTo($('#end-ring'), { scale: 0.2, opacity: 1 }, { scale: 1.7, opacity: 0, 
 tl.fromTo($('#end-logo'), { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'expo.out' }, 0);
 rise('#end-tag .w', 0.35, 0.08);
 tl.fromTo($('#end-cta .pill'), { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(2)' }, 0.5);
-tl.fromTo($('#end-cta .caps'), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.9);
+tl.fromTo($('#end-cta .caps'), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 2.5);
+tl.fromTo($('#end-office'), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(2.2)' }, 2.2);
 tl.fromTo([$('#end-logo'), $('#end-tag')], { y: 0 }, { y: -10, duration: 4.8, ease: 'none' }, 0.6);
 """)
 print("written")
