@@ -1,0 +1,101 @@
+<template id="reveal-template">
+  <div data-composition-id="reveal" data-width="1080" data-height="1920" data-duration="3.8">
+    <div class="bg"></div>
+    <div class="pat"></div>
+    <div class="dust"><i class="mote" style="left:978px;top:1712px;width:3px;height:3px;opacity:0.30"></i><i class="mote" style="left:407px;top:404px;width:5px;height:5px;opacity:0.39"></i><i class="mote" style="left:264px;top:180px;width:4px;height:4px;opacity:0.80"></i><i class="mote" style="left:673px;top:1470px;width:8px;height:8px;opacity:0.77"></i><i class="mote" style="left:582px;top:867px;width:5px;height:5px;opacity:0.75"></i><i class="mote" style="left:896px;top:732px;width:5px;height:5px;opacity:0.75"></i><i class="mote" style="left:467px;top:1605px;width:4px;height:4px;opacity:0.56"></i><i class="mote" style="left:287px;top:160px;width:5px;height:5px;opacity:0.35"></i><i class="mote" style="left:550px;top:724px;width:8px;height:8px;opacity:0.62"></i><i class="mote" style="left:235px;top:1621px;width:6px;height:6px;opacity:0.65"></i><i class="mote" style="left:930px;top:1402px;width:8px;height:8px;opacity:0.44"></i><i class="mote" style="left:1002px;top:1736px;width:4px;height:4px;opacity:0.78"></i><i class="mote" style="left:444px;top:1361px;width:8px;height:8px;opacity:0.39"></i><i class="mote" style="left:328px;top:957px;width:8px;height:8px;opacity:0.71"></i><i class="mote" style="left:400px;top:1603px;width:6px;height:6px;opacity:0.44"></i><i class="mote" style="left:757px;top:1057px;width:6px;height:6px;opacity:0.52"></i><i class="mote" style="left:273px;top:665px;width:4px;height:4px;opacity:0.73"></i><i class="mote" style="left:652px;top:1419px;width:6px;height:6px;opacity:0.42"></i><i class="mote" style="left:979px;top:1306px;width:8px;height:8px;opacity:0.56"></i><i class="mote" style="left:547px;top:1155px;width:6px;height:6px;opacity:0.42"></i><i class="mote" style="left:260px;top:980px;width:8px;height:8px;opacity:0.74"></i><i class="mote" style="left:813px;top:694px;width:3px;height:3px;opacity:0.75"></i><i class="mote" style="left:244px;top:1371px;width:3px;height:3px;opacity:0.57"></i><i class="mote" style="left:107px;top:1114px;width:3px;height:3px;opacity:0.66"></i><i class="mote" style="left:191px;top:567px;width:4px;height:4px;opacity:0.77"></i><i class="mote" style="left:118px;top:1629px;width:3px;height:3px;opacity:0.28"></i><i class="mote" style="left:406px;top:539px;width:3px;height:3px;opacity:0.30"></i><i class="mote" style="left:976px;top:163px;width:3px;height:3px;opacity:0.46"></i><i class="mote" style="left:183px;top:1692px;width:4px;height:4px;opacity:0.54"></i><i class="mote" style="left:62px;top:1110px;width:4px;height:4px;opacity:0.33"></i><i class="mote" style="left:95px;top:698px;width:8px;height:8px;opacity:0.60"></i><i class="mote" style="left:778px;top:601px;width:6px;height:6px;opacity:0.27"></i><i class="mote" style="left:491px;top:1407px;width:3px;height:3px;opacity:0.75"></i><i class="mote" style="left:785px;top:1569px;width:4px;height:4px;opacity:0.51"></i></div>
+    <div class="vig"></div>
+
+    <div id="rv-rays"></div>
+    <div class="stage" id="rv-top" style="top:360px">
+      <div class="kicker" id="rv-k">ملازم <span class="ltr">2027</span></div>
+    </div>
+    <div class="stage" id="rv-title" style="top:450px">
+      <div class="cal shine" id="rv-l1">موسوعة</div>
+      <div class="cal shine big" id="rv-l2">المعموري</div>
+    </div>
+    <div class="stage" id="rv-orn" style="top:985px"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+    <div class="stage" id="rv-by" style="top:1015px">
+      <div class="pre">إعداد وتنظيم</div>
+      <div class="who"><span class="w"><span class="">الأستاذ</span></span> <span class="w"><span class="">هشام</span></span> <span class="w"><span class="">المعموري</span></span></div>
+    </div>
+    <div id="rv-flash"></div>
+
+    <style>
+
+[data-composition-id="reveal"] { position:absolute; inset:0; overflow:hidden; background:var(--ground); direction:rtl; }
+[data-composition-id="reveal"] .bg { position:absolute; inset:-8%;
+  background:
+    radial-gradient(55% 38% at 50% 44%, rgba(227,160,70,0.20), rgba(227,160,70,0) 70%),
+    radial-gradient(90% 60% at 50% 110%, rgba(20,90,90,0.35), rgba(20,90,90,0) 70%); }
+[data-composition-id="reveal"] .pat { position:absolute; inset:-120px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e3b45a' stroke-width='1.2' opacity='0.55'><rect x='38' y='38' width='44' height='44'/><rect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/><path d='M0 60 H16 M104 60 H120 M60 0 V16 M60 104 V120'/></g></svg>"); background-size:120px 120px; opacity:0.07; }
+[data-composition-id="reveal"] .vig { position:absolute; inset:0; background:radial-gradient(75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); }
+[data-composition-id="reveal"] .dust { position:absolute; inset:0; }
+[data-composition-id="reveal"] .mote { position:absolute; border-radius:50%; background:#ffd98f; box-shadow:0 0 12px 3px rgba(255,196,99,0.55); }
+[data-composition-id="reveal"] .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0.10em 0.08em 0.30em; margin:-0.10em -0.08em -0.30em; }
+[data-composition-id="reveal"] .w > span { display:inline-block; }
+[data-composition-id="reveal"] .kicker { font-weight:700; font-size:38px; color:var(--gold); letter-spacing:0; }
+[data-composition-id="reveal"] .head { font-weight:900; font-size:100px; line-height:1.2; }
+[data-composition-id="reveal"] .gold { color:var(--gold); }
+[data-composition-id="reveal"] .shine { background:linear-gradient(100deg,#a8742a 0%,#f3cf7f 18%,#fff4cf 26%,#e3a948 38%,#9a6621 56%,#f0c46c 78%,#a8742a 100%);
+   background-size:260% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; }
+[data-composition-id="reveal"] .stage { position:absolute; left:110px; right:290px; text-align:center; }
+[data-composition-id="reveal"] .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+
+
+[data-composition-id="reveal"] #rv-rays { position:absolute; left:-550px; top:-290px; width:2000px; height:2000px;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,205,120,0.10) 0deg 5deg, rgba(255,205,120,0) 5deg 15deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,0) 48%); mask:radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,0) 48%); }
+[data-composition-id="reveal"] .cal { font-family:var(--font-cal); font-weight:700; font-size:170px; line-height:1.25; filter:drop-shadow(0 6px 30px rgba(230,160,60,0.45)); }
+[data-composition-id="reveal"] .cal.big { font-size:190px; line-height:1.15; }
+[data-composition-id="reveal"] #rv-orn { display:flex; align-items:center; justify-content:center; gap:22px; }
+[data-composition-id="reveal"] .line { display:block; width:170px; height:3px; background:linear-gradient(90deg, rgba(227,180,90,0), var(--gold)); }
+[data-composition-id="reveal"] .line:last-child { transform:scaleX(-1); }
+[data-composition-id="reveal"] .dot { display:block; width:18px; height:18px; background:var(--gold); transform:rotate(45deg); }
+[data-composition-id="reveal"] .pre { font-weight:700; font-size:36px; color:var(--dim); }
+[data-composition-id="reveal"] .who { font-weight:900; font-size:56px; white-space:nowrap; line-height:1.3; }
+[data-composition-id="reveal"] #rv-flash { position:absolute; inset:0; background:#fff3d6; }
+
+    </style>
+    <script>
+      (function () {
+
+const R = '[data-composition-id="reveal"]';
+const $ = s => R + ' ' + s;
+const $$ = s => document.querySelectorAll($(s));
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, stagger, dur) {
+  tl.fromTo($(sel + ' > span'), { yPercent: 120 }, { yPercent: 0, duration: dur || 0.5, ease: 'expo.out', stagger: stagger || 0.07 }, t);
+}
+function shine(sel, t, d) {
+  tl.fromTo($(sel), { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: d || 1.6, ease: 'power2.inOut' }, t);
+}
+tl.fromTo($('.bg'), { scale: 1.06 }, { scale: 1, duration: 3.8, ease: 'none' }, 0);
+tl.fromTo($('.pat'), { x: 0, y: 0 }, { x: -40, y: -60, duration: 3.8, ease: 'none' }, 0);
+$$('.mote').forEach((m, i) => {
+  const k = ((i * 37) % 11) / 11;
+  tl.fromTo(m, { y: 0, x: 0 }, { y: -(60 + 140 * k), x: (k - 0.5) * 60, duration: 3.8, ease: 'none' }, 0);
+});
+
+
+tl.fromTo($('#rv-flash'), { opacity: 0.9 }, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0);
+tl.fromTo($('#rv-rays'), { rotation: 0, opacity: 0 }, { rotation: 40, opacity: 1, duration: 3.8, ease: 'none' }, 0);
+tl.to($('#rv-rays'), { opacity: 1, duration: 0.6 }, 0);
+tl.fromTo($('#rv-l1'), { clipPath: 'inset(0% 0% 0% 100%)', y: 20 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
+tl.fromTo($('#rv-l2'), { clipPath: 'inset(0% 0% 0% 100%)', y: 20 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.95, ease: 'power3.out' }, 0.45);
+tl.fromTo($('#rv-title'), { scale: 1.12 }, { scale: 1, duration: 3.6, ease: 'power2.out' }, 0);
+shine('#rv-l1', 0.5, 2.6);
+shine('#rv-l2', 0.8, 2.6);
+tl.fromTo($('#rv-k'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.9);
+tl.fromTo($$('.line'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'expo.out' }, 1.2);
+tl.fromTo($('.dot'), { scale: 0, rotation: 0 }, { scale: 1, rotation: 45, duration: 0.5, ease: 'back.out(3)' }, 1.25);
+tl.fromTo($('.pre'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4);
+rise('#rv-by .w', 1.5, 0.09);
+tl.to([$('#rv-top'), $('#rv-title'), $('#rv-orn'), $('#rv-by')], { opacity: 0, y: -40, duration: 0.25, ease: 'power3.in', stagger: 0.03 }, 3.5);
+
+        tl.set({}, {}, 3.8);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["reveal"] = tl;
+      })();
+    </script>
+  </div>
+</template>
