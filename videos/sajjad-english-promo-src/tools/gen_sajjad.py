@@ -162,7 +162,7 @@ BOOKS = [
 ]
 cards = "\n".join(f"""      <div class="card" id="bk-c{i}"><img src="assets/{src}" alt=""/><div class="sheen" id="bk-s{i}"></div></div>"""
                   for i, (src, *_r) in enumerate(BOOKS))
-bignums = "\n".join(f'      <div class="bn en" id="bk-n{i}" data-layout-allow-overflow>0{i + 1}</div>' for i in range(3))
+bignums = "\n".join(f'      <div class="bn en" id="bk-n{i}" data-layout-allow-overflow data-layout-allow-occlusion>0{i + 1}</div>' for i in range(3))
 labels = "\n".join(f"""      <div class="lab" id="bk-l{i}">
         <div class="lk"><span class="en tag">{k}</span></div>
         <div class="lt">{words(t)}</div>
