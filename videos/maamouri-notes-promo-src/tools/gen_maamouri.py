@@ -325,28 +325,32 @@ scene("endcard", 4.5, f"""
     <div id="en-fan" data-layout-allow-overflow>
 {fan}
     </div>
-    <div class="stage" id="en-copy" style="top:820px">
+    <div class="stage" id="en-copy" style="top:715px">
       <div class="big shine" id="en-h">متوفرة الآن</div>
       <div class="sub" id="en-sub">موسوعة المعموري · السادس الإعدادي <span class="ltr">2027</span></div>
       <div class="pill" id="en-pill">احجز نسختك الآن</div>
+      <div class="office" id="en-office"><span class="ol">تجدها في</span><span class="on">مكتب القيثارة</span></div>
     </div>
     <div id="en-flash"></div>
 """, """
-$R #en-glow { position:absolute; left:-30px; top:160px; width:960px; height:900px; background:radial-gradient(closest-side, rgba(240,180,90,0.5), rgba(240,180,90,0)); }
+$R #en-glow { position:absolute; left:-30px; top:100px; width:960px; height:820px; background:radial-gradient(closest-side, rgba(240,180,90,0.5), rgba(240,180,90,0)); }
 $R #en-fan { position:absolute; inset:0; }
-$R .fc { position:absolute; left:310px; top:300px; width:280px; height:398px; border-radius:10px; overflow:hidden;
+$R .fc { position:absolute; left:325px; top:270px; width:250px; height:355px; border-radius:10px; overflow:hidden;
   box-shadow:0 34px 80px rgba(0,0,0,0.7), 0 0 0 3px rgba(240,196,110,0.9); transform-origin:50% 120%; }
 $R .fc img { width:100%; height:100%; object-fit:cover; display:block; }
 $R #en-f1 { z-index:2; }
 $R .big { font-weight:900; font-size:104px; line-height:1.25; }
 $R .sub { font-weight:700; font-size:32px; color:var(--ink); opacity:0.85; margin-top:4px; }
-$R .pill { display:inline-block; margin-top:34px; padding:22px 56px; border-radius:90px; font-weight:900; font-size:50px; color:#1a1206;
+$R .office { display:flex; flex-direction:column; align-items:center; width:max-content; margin:24px auto 0; padding:10px 44px 14px; border-radius:30px; background:rgba(240,196,110,0.12); border:2px solid rgba(240,196,110,0.6); }
+$R .ol { font-weight:700; font-size:30px; color:var(--ink); }
+$R .on { font-weight:900; font-size:60px; line-height:1.2; color:var(--gold); }
+$R .pill { display:inline-block; margin-top:26px; padding:22px 56px; border-radius:90px; font-weight:900; font-size:50px; color:#1a1206;
   background:linear-gradient(180deg,#fbe1a0,#e0a543); box-shadow:0 18px 60px rgba(240,170,70,0.5); }
 $R #en-flash { position:absolute; inset:0; background:#fff3d6; }
 """, """
 tl.fromTo($('#en-flash'), { opacity: 0.85 }, { opacity: 0, duration: 0.5, ease: 'power2.out' }, 0);
 tl.fromTo($('#en-glow'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 0);
-const fan = [[0, -165, -12], [1, 0, 0], [2, 165, 12]];
+const fan = [[0, -150, -12], [1, 0, 0], [2, 150, 12]];
 fan.forEach(([i, x, r], k) => {
   tl.fromTo($('#en-f' + i), { y: 900, x: 0, rotation: 0, opacity: 0 }, { y: (i === 1 ? -20 : 20), x: x, rotation: r, opacity: 1, duration: 0.8, ease: 'back.out(1.4)' }, 0.05 + [0.1, 0, 0.2][i]);
 });
@@ -355,6 +359,7 @@ tl.fromTo($('#en-h'), { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, durati
 shine('#en-h', 0.7, 2.0);
 tl.fromTo($('#en-sub'), { opacity: 0, y: 16 }, { opacity: 0.85, y: 0, duration: 0.4, ease: 'power3.out' }, 0.9);
 tl.fromTo($('#en-pill'), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(2)' }, 1.2);
+tl.fromTo($('#en-office'), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(2.2)' }, 1.8);
 tl.to($('#en-pill'), { scale: 1.05, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 2.2);
 """, seed=5)
 

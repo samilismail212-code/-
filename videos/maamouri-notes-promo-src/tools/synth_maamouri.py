@@ -400,6 +400,8 @@ place(fx, impact(1.4), 20.5, 0.85)
 place(fx, whoosh(0.6, 0.6, 200, 5000), 20.55, 0.35)
 place(fx, blip(1568, 0.3, 0.1), 21.1, 0.3)
 place(fx, ding(), 21.75, 0.35)
+place(fx, whoosh(0.35, 0.8, 400, 6000), 22.3 - 0.25, 0.3)
+place(fx, ding(), 22.3 + 0.15, 0.3, pan=0.2)
 fx = reverb(fx, 1.2, 0.15)
 
 
