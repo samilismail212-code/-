@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "NS"; src: url("assets/fonts/noto-sans-arabic-arabic-900-normal.woff2"); font-weight: 900 800; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "NS"; src: url("assets/fonts/noto-sans-arabic-arabic-700-normal.woff2"); font-weight: 500 700; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "NS"; src: url("assets/fonts/cairo-latin-900-normal.woff2"); font-weight: 900 800; unicode-range: U+0000-00FF, U+2010-2027; }
+      @font-face { font-family: "NS"; src: url("assets/fonts/cairo-latin-700-normal.woff2"); font-weight: 500 700; unicode-range: U+0000-00FF, U+2010-2027; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 1080px; height: 1920px; position: relative; font-family: "NS", sans-serif; color: #fff; direction: rtl; overflow: hidden; }
+      #footage { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 48%; }
+      .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.5" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/footage.mp4" muted playsinline data-start="0" data-duration="41.2" data-track-index="0"></video>
+      <div id="s-ovl" class="scene clip" data-track-kind="graphics" data-composition-id="ovl" data-composition-src="compositions/ovl.html" data-start="0" data-duration="41.2" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-end" class="scene clip" data-track-kind="graphics" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="41.0" data-duration="4.5" data-track-index="2" data-width="1080" data-height="1920" style="z-index:3"></div>
+
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="41.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="45.5" data-track-index="4" data-volume="0.14" data-fade-out="1.2"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="45.5" data-track-index="5" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+tl.fromTo('#footage', { scale: 1.12 }, { scale: 1.0, duration: 1.2, ease: 'expo.out' }, 0.0);
+tl.to('#footage', { scale: 1.05, duration: 0.35, ease: 'expo.out' }, 6.15);
+tl.to('#footage', { scale: 1.0, duration: 0.2, ease: 'expo.out' }, 11.75);
+tl.to('#footage', { scale: 1.04, duration: 4.0, ease: 'power2.out' }, 11.95);
+tl.to('#footage', { scale: 1.09, duration: 0.35, ease: 'expo.out' }, 21.4);
+tl.to('#footage', { scale: 1.02, duration: 0.4, ease: 'expo.out' }, 29.9);
+tl.to('#footage', { scale: 1.08, duration: 0.35, ease: 'expo.out' }, 36.9);
+      tl.set({}, {}, 45.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
