@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(fonts/cairo-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07060f}
+body{font-family:CairoL,Cairo,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:1800px}
+.abs{position:absolute}
+.c{left:50%;top:50%}
+#bg{position:absolute;inset:-200px;background:radial-gradient(circle at 50% 40%,#2a1660 0%,#0d0a24 45%,#05040c 80%)}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#grid{position:absolute;inset:-400px;background-image:linear-gradient(rgba(140,120,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(140,120,255,.09) 2px,transparent 2px);background-size:120px 120px}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:4px solid #7cf7d4}
+.title{font-weight:900;text-align:center;white-space:nowrap;line-height:1.15}
+.card{width:760px;height:480px;border-radius:44px;transform-style:preserve-3d;
+ background:linear-gradient(135deg,#ffcf4a 0%,#ff7a2f 38%,#ff2e7e 70%,#7b2cff 100%);
+ box-shadow:0 60px 120px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,255,255,.25);overflow:hidden}
+.card .shine{position:absolute;top:-50%;width:200px;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg)}
+.chip{position:absolute;width:120px;height:92px;border-radius:16px;background:linear-gradient(135deg,#fff3c4,#d6a73c);box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+.chip:before,.chip:after{content:"";position:absolute;inset:22px 0;border-top:3px solid rgba(0,0,0,.25);border-bottom:3px solid rgba(0,0,0,.25)}
+.chip:after{inset:0 38px;border:none;border-left:3px solid rgba(0,0,0,.25);border-right:3px solid rgba(0,0,0,.25)}
+.sim{width:300px;height:380px;border-radius:30px 90px 30px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.sim .chip{position:relative;width:150px;height:116px}
+.sim b{font-family:Cairo;font-weight:900;font-size:46px}
+.phone{width:620px;height:1180px;border-radius:90px;background:#101020;border:14px solid #2b2b44;box-shadow:0 80px 160px rgba(0,0,0,.7),0 0 0 3px #4a4a6a;overflow:hidden}
+.notch{position:absolute;top:22px;left:50%;width:180px;height:44px;margin-left:-90px;border-radius:30px;background:#000;z-index:5}
+.scr{position:absolute;inset:0;padding:110px 46px 40px;font-family:Cairo}
+.row{height:110px;border-radius:28px;background:#1c1c34;margin-bottom:22px;display:flex;align-items:center;padding:0 34px;font-size:38px;font-weight:700;gap:22px}
+.row i{width:54px;height:54px;border-radius:16px;display:inline-block}
+.field{height:130px;border-radius:30px;background:#1c1c34;border:4px solid #7cf7d4;display:flex;align-items:center;justify-content:center;font-family:CairoL;font-weight:900;font-size:64px;letter-spacing:4px;direction:ltr}
+.otp{display:flex;gap:20px;justify-content:center;direction:ltr}
+.otp div{width:100px;height:130px;border-radius:26px;background:#1c1c34;border:4px solid #3a3a60;display:flex;align-items:center;justify-content:center;font-family:CairoL;font-weight:900;font-size:70px}
+.btn{height:120px;border-radius:60px;background:linear-gradient(90deg,#7cf7d4,#5aa9ff);color:#08081a;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center}
+.badge{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#7cf7d4,#5aa9ff);color:#07060f;font-family:CairoL;font-weight:900;font-size:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 80px rgba(124,247,212,.6)}
+.cap{font-family:Cairo;font-weight:900;font-size:66px;text-align:center;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.particle{position:absolute;border-radius:50%}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+.bar{position:absolute;height:26px;border-radius:13px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="blob" id="b1" style="width:900px;height:900px;background:#ff2e7e"></div>
+  <div class="blob" id="b2" style="width:900px;height:900px;background:#5a3cff"></div>
+  <div class="blob" id="b3" style="width:700px;height:700px;background:#19d3a8"></div>
+  <div id="grid"></div>
+  <div id="bars"></div>
+  <div id="rings"></div>
+  <div id="parts"></div>
+
+  <!-- SCENE 1: title + card -->
+  <div class="abs title" id="t1a" style="font-family:Cairo;font-size:150px;left:0;right:0;top:330px">انقل</div>
+  <div class="abs title" id="t1b" style="font-family:Cairo;font-size:180px;left:0;right:0;top:470px;padding:30px 0 50px;background:linear-gradient(90deg,#ffcf4a,#ff2e7e,#7b2cff);-webkit-background-clip:text;color:transparent">سوبر كي</div>
+  <div class="abs title" id="t1c" style="font-family:Cairo;font-size:62px;left:0;right:0;top:740px;color:#b9b4ff">لخط جديد · بخطوات سريعة</div>
+
+  <div class="abs c card" id="card">
+    <div class="shine" id="shine"></div>
+    <div class="chip" style="right:70px;top:150px"></div>
+    <div class="abs" style="left:60px;top:50px;font-family:Cairo;font-weight:900;font-size:56px">سوبر كي</div>
+    <div class="abs" style="left:60px;bottom:110px;font-family:CairoL;font-weight:700;font-size:50px;letter-spacing:8px;direction:ltr">•••• •••• •••• 2026</div>
+    <div class="abs" id="cardnum" style="left:60px;bottom:40px;font-family:CairoL;font-weight:700;font-size:40px;direction:ltr;opacity:.9">📱 0750 ••• ••••</div>
+    <div class="abs" style="right:60px;bottom:40px;width:120px;height:76px">
+      <div class="abs" style="right:0;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.6)"></div>
+      <div class="abs" style="right:44px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.35)"></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: SIM swap -->
+  <div class="abs c sim" id="simOld" style="background:linear-gradient(160deg,#3a3a52,#1d1d2c);border:4px solid #ff4d6d"><div class="chip"></div><b>خط كورك</b></div>
+  <div class="abs c sim" id="simNew" style="background:linear-gradient(160deg,#7cf7d4,#3a7bff);color:#06061a"><div class="chip"></div><b>خط جديد</b></div>
+  <div class="abs title" id="t2" style="font-family:Cairo;font-size:84px;left:0;right:0;top:300px">من <span style="color:#ff4d6d">كورك</span> ← إلى <span style="color:#7cf7d4">أي خط</span></div>
+  <div class="abs title" id="t2b" style="font-family:Cairo;font-size:52px;left:0;right:0;top:420px;color:#b9b4ff">آسياسيل · زين · أي شبكة</div>
+  <div class="abs c" id="xmark" style="font-size:200px;font-weight:900;color:#ff4d6d;font-family:CairoL">✕</div>
+
+  <!-- SCENE 3: phone steps -->
+  <div class="abs c phone" id="phone">
+    <div class="notch"></div>
+    <div class="scr" id="s1">
+      <div style="font-size:52px;font-weight:900;margin-bottom:40px">الإعدادات</div>
+      <div class="row"><i style="background:#ff7a2f"></i>الملف الشخصي</div>
+      <div class="row" id="hl1"><i style="background:#7cf7d4"></i>تحديث رقم الهاتف</div>
+      <div class="row"><i style="background:#5a3cff"></i>الأمان</div>
+      <div class="row"><i style="background:#ff2e7e"></i>المساعدة</div>
+    </div>
+    <div class="scr" id="s2">
+      <div style="font-size:52px;font-weight:900;margin-bottom:20px">الرقم الجديد</div>
+      <div style="font-size:34px;color:#9a96c8;margin-bottom:50px">أدخل رقم الخط الذي تريد ربطه</div>
+      <div class="field" id="typed"></div>
+      <div style="height:60px"></div>
+      <div class="btn" id="btn2">متابعة</div>
+    </div>
+    <div class="scr" id="s3">
+      <div style="font-size:52px;font-weight:900;margin-bottom:20px">رمز التحقق</div>
+      <div style="font-size:34px;color:#9a96c8;margin-bottom:70px">وصلك رمز SMS على الخط الجديد</div>
+      <div class="otp" id="otp"><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="scr" id="s4" style="display:flex;flex-direction:column;align-items:center">
+      <div style="font-size:52px;font-weight:900;margin-bottom:20px">التحقق بالوجه</div>
+      <div style="font-size:34px;color:#9a96c8;margin-bottom:60px">لمطابقة هويتك مع صاحب البطاقة</div>
+      <div style="position:relative;width:400px;height:400px">
+        <svg width="400" height="400" style="position:absolute;inset:0">
+          <circle cx="200" cy="200" r="180" fill="none" stroke="#2b2b4a" stroke-width="16"/>
+          <circle id="faceArc" cx="200" cy="200" r="180" fill="none" stroke="#7cf7d4" stroke-width="16" stroke-linecap="round" stroke-dasharray="1131" stroke-dashoffset="1131" transform="rotate(-90 200 200)"/>
+          <circle cx="200" cy="170" r="70" fill="#3a3a60"/>
+          <path d="M80 330 Q200 220 320 330" fill="#3a3a60"/>
+        </svg>
+        <div id="scanline" style="position:absolute;left:40px;right:40px;height:8px;border-radius:4px;background:#7cf7d4;box-shadow:0 0 30px #7cf7d4"></div>
+      </div>
+    </div>
+  </div>
+  <div class="abs badge" id="badge" style="left:50%;top:180px;margin-left:-75px">1</div>
+  <div class="abs cap" id="cap" style="left:0;right:0;top:1680px"></div>
+
+  <!-- SCENE 4: success -->
+  <svg class="abs c" id="check" width="520" height="520" viewBox="0 0 520 520" style="margin:-260px 0 0 -260px">
+    <circle cx="260" cy="260" r="230" fill="#7cf7d4"/>
+    <path id="checkPath" d="M150 270 L230 350 L380 190" fill="none" stroke="#07060f" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="400" stroke-dashoffset="400"/>
+  </svg>
+  <div class="abs title" id="t4" style="font-family:Cairo;font-size:130px;left:0;right:0;top:1250px">تم النقل!</div>
+  <div class="abs title" id="t4b" style="font-family:Cairo;font-size:54px;left:0;right:0;top:1430px;color:#b9b4ff">بطاقتك الآن على خطك الجديد</div>
+
+  <!-- SCENE 5: tip / end -->
+  <div class="abs" id="tip" style="left:90px;right:90px;top:560px;padding:60px 56px;border-radius:50px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.18);font-family:Cairo;text-align:center">
+    <div style="font-size:64px;font-weight:900;color:#ffcf4a;margin-bottom:24px">💡 ملاحظة</div>
+    <div style="font-size:50px;font-weight:700;line-height:1.6">إذا فشل التحقق بالوجه<br>راجع أقرب فرع أو منفذ<br>ومعك <span style="color:#7cf7d4">المستمسكات الثبوتية</span></div>
+  </div>
+  <div class="abs title" id="t5" style="font-family:Cairo;font-size:96px;left:0;right:0;top:1330px">بطاقة واحدة · <span style="color:#7cf7d4">أي خط</span></div>
+
+  <div id="flash"></div>
+</div>
+
+<script>
+const W=1080,H=1920;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const back=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const el=x=>x===0||x===1?x:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1;
+const lerp=(a,b,x)=>a+(b-a)*x;
+// seeded rand
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+
+// particles
+const P=[];const parts=$('parts');
+for(let i=0;i<90;i++){const d=document.createElement('div');d.className='particle';parts.appendChild(d);
+ P.push({d,a:R()*Math.PI*2,v:500+R()*900,sz:8+R()*22,col:['#ffcf4a','#ff2e7e','#7cf7d4','#5aa9ff','#fff'][i%5],burst:i<45?0:1,dx:R(),dy:R(),ph:R()*6});}
+// rings
+const RG=[];for(let i=0;i<4;i++){const r=document.createElement('div');r.className='ring';$('rings').appendChild(r);RG.push(r);}
+// speed bars
+const BR=[];for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bar';$('bars').appendChild(b);BR.push({b,y:R()*H,w:200+R()*500,v:R(),col:['#ff2e7e','#7cf7d4','#5aa9ff','#ffcf4a'][i%4]});}
+
+function set(id,o){const e=typeof id==='string'?$(id):id;for(const k in o){if(k==='o')e.style.opacity=o.o;else if(k==='tf')e.style.transform=o.tf;else e.style[k]=o[k];}}
+function vis(id,on){$(id).style.display=on?'':'none'}
+
+const SCENES=[[0,2.4],[2.2,4.8],[4.6,11.6],[11.4,13.4],[13.2,15]];
+const BURSTS=[0.15,2.3,11.5];
+
+function render(t){
+ // camera shake / drift
+ const shake=Math.max(0,1-Math.min(...BURSTS.map(b=>t>=b?(t-b)/0.35:9)));
+ const sx=Math.sin(t*90)*18*shake, sy=Math.cos(t*77)*18*shake;
+ $('stage').style.transform=`translate(${sx}px,${sy}px)`;
+ // bg
+ set('b1',{left:(200+Math.sin(t*.9)*250)+'px',top:(100+Math.cos(t*.7)*200)+'px'});
+ set('b2',{left:(-100+Math.cos(t*.8)*200)+'px',top:(900+Math.sin(t*.6)*300)+'px'});
+ set('b3',{left:(500+Math.sin(t*1.1)*200)+'px',top:(1300+Math.cos(t*.9)*200)+'px',o:.25+.3*p(t,4.6,6)});
+ set('grid',{tf:`perspective(900px) rotateX(55deg) translateY(${(t*240)%120}px) scale(1.4)`,o:.6});
+ // speed bars during transitions
+ const spd=Math.max(...[2.3,4.7,11.5,13.3].map(b=>1-Math.abs(t-b)/0.3)).toFixed(3);
+ BR.forEach((o,i)=>{const k=cl(spd);o.b.style.cssText=`left:${((t*3000*(0.6+o.v)+i*400)%(W+1200))-600}px;top:${o.y}px;width:${o.w}px;background:${o.col};opacity:${k*.8};height:${10+o.v*20}px;border-radius:20px;position:absolute`;});
+ // rings at bursts
+ RG.forEach((r,i)=>{const b=BURSTS[i%3];const q=p(t,b+i*0.06,b+i*0.06+.9);const sz=lerp(80,1900,eo(q));
+  r.style.width=r.style.height=sz+'px';r.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';r.style.opacity=q>0&&q<1?(1-q):0;r.style.borderWidth=(18*(1-q)+2)+'px';r.style.borderColor=['#7cf7d4','#ff2e7e','#ffcf4a','#5aa9ff'][i];
+  r.style.top=(i===2? '50%':'50%');});
+ // particles
+ P.forEach((o,i)=>{const b=BURSTS[(i%3)];const q=p(t,b,b+1.4);let x,y,op;
+  if(o.burst===0){const r=eo(q)*o.v;x=W/2+Math.cos(o.a)*r;y=H/2+Math.sin(o.a)*r+q*q*400;op=q>0&&q<1?1-q:0;}
+  else{x=o.dx*W+Math.sin(t*.8+o.ph)*60;y=((o.dy*H-t*80*(0.5+o.dx))%H+H)%H;op=.35;}
+  o.d.style.cssText=`position:absolute;border-radius:50%;left:${x}px;top:${y}px;width:${o.sz*(o.burst?.5:1)}px;height:${o.sz*(o.burst?.5:1)}px;background:${o.col};opacity:${op};box-shadow:0 0 ${o.sz}px ${o.col}`;});
+
+ // ===== SCENE 1 (0-2.4)
+ const s1on=t<2.5; ['t1a','t1b','t1c'].forEach(i=>vis(i,s1on));
+ if(s1on){
+  const out=eio(p(t,2.05,2.4));
+  const a=back(p(t,0.1,0.6)), b=back(p(t,0.3,0.85)), c=eo(p(t,0.7,1.2));
+  set('t1a',{tf:`translateY(${(1-a)*200-out*300}px) scale(${a}) rotate(${(1-a)*-8}deg)`,o:cl(a)*(1-out)});
+  set('t1b',{tf:`translateX(${(1-b)*-900+out*900}px) skewX(${(1-b)*25}deg) scale(${1+Math.sin(t*6)*.015})`,o:cl(b)*(1-out)});
+  set('t1c',{tf:`translateY(${(1-c)*60}px)`,o:c*(1-out)});
+ }
+ // card: present scene 1 & 2, exits into phone
+ const cardOn=t<4.9; vis('card',cardOn);
+ if(cardOn){
+  const ci=back(p(t,0.5,1.4));
+  const spin=eio(p(t,0.5,1.6))*360;
+  const toS2=eio(p(t,2.2,2.9));
+  const exit=eio(p(t,4.4,4.85));
+  const y=lerp(lerp(1700,1290,ci),1300,toS2) - exit*1400;
+  const sc=lerp(lerp(.3,1,cl(ci)),.82,toS2)*(1-exit*.6);
+  const ry=(1-cl(ci))*-90+spin+Math.sin(t*1.6)*12;
+  const rx=Math.cos(t*1.3)*8+20*(1-cl(ci));
+  set('card',{tf:`translate(-50%,-50%) translateY(${y-H/2}px) scale(${sc}) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${exit*-20}deg)`,o:cl(ci*3)});
+  $('shine').style.left=(-300+((t*700)%1400))+'px';
+  // number swap on card at ~4.0
+  $('cardnum').textContent=t<3.9?'📱 0750 ••• ••••':'📱 0770 ••• ••••';
+  $('cardnum').style.color=t<3.9?'#fff':'#07060f';
+ }
+
+ // ===== SCENE 2 (2.3-4.8) SIM swap
+ const s2on=t>2.2&&t<4.9; ['simOld','simNew','t2','t2b','xmark'].forEach(i=>vis(i,s2on));
+ if(s2on){
+  const out=eio(p(t,4.45,4.8));
+  const tin=back(p(t,2.35,2.85)),tin2=eo(p(t,2.6,3.0));
+  set('t2',{tf:`translateY(${(1-tin)*-150-out*200}px) scale(${.6+.4*tin})`,o:cl(tin)*(1-out)});
+  set('t2b',{tf:`translateY(${(1-tin2)*40}px)`,o:tin2*(1-out)});
+  // old sim drops in, gets X, flies left
+  const oi=back(p(t,2.4,2.9)); const ox=eio(p(t,3.35,3.8));
+  set('simOld',{tf:`translate(-50%,-50%) translateY(${-180+(1-oi)*-700}px) translateX(${ox*-900}px) rotate(${ox*-35}deg) scale(${oi})`,o:cl(oi*2)*(1-ox)});
+  const xi=el(p(t,2.95,3.5)); const xo=eio(p(t,3.35,3.7));
+  set('xmark',{tf:`translate(-50%,-50%) translateY(-180px) translateX(${xo*-900}px) scale(${xi*1.2}) rotate(${(1-xi)*90}deg)`,o:cl(xi*3)*(1-xo),margin:'0'});
+  const ni=back(p(t,3.55,4.1));
+  const pulse=1+Math.sin(cl(t-4.1)*14)*.04*cl(1-(t-4.1)*2);
+  set('simNew',{tf:`translate(-50%,-50%) translateY(-180px) translateX(${(1-ni)*900+out*0}px) rotate(${(1-ni)*30}deg) scale(${ni*pulse*(1-out*.5)})`,o:cl(ni*3)*(1-out),boxShadow:`0 0 ${120*cl(ni)}px rgba(124,247,212,.6)`});
+ }
+
+ // ===== SCENE 3 (4.6-11.6) phone steps
+ const s3on=t>4.55&&t<11.7; ['phone','badge','cap'].forEach(i=>vis(i,s3on));
+ if(s3on){
+  const pin=back(p(t,4.6,5.2)), pout=eio(p(t,11.25,11.6));
+  const ry=Math.sin(t*1.1)*6, rx=Math.cos(t*.9)*4;
+  set('phone',{tf:`translate(-50%,-50%) translateY(${(1-pin)*1600 + 60}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${(0.85+.15*cl(pin))*(1-pout*.8)}) rotateZ(${pout*15}deg)`,o:1-pout});
+  const steps=[[4.6,'افتح التطبيق ← الإعدادات'],[6.3,'اختر تحديث الرقم وأدخل خطك الجديد'],[8.1,'اكتب رمز التحقق المرسل لك'],[9.8,'أكمل التحقق بالوجه']];
+  let k=0;steps.forEach((s,i)=>{if(t>=s[0])k=i;});
+  const st=steps[k][0]; const bi=el(p(t,st,st+.6));
+  $('badge').textContent=k+1;
+  set('badge',{tf:`scale(${bi*(1-pout)}) rotate(${(1-cl(bi))*-180}deg)`});
+  $('cap').textContent=steps[k][1];
+  const ci=eo(p(t,st+.1,st+.5));
+  set('cap',{tf:`translateY(${(1-ci)*60}px)`,o:ci*(1-pout),fontSize:'60px'});
+  // screens slide
+  ['s1','s2','s3','s4'].forEach((id,i)=>{const a=steps[i][0];const inq=i===0?1:eio(p(t,a,a+.4));const nx=i<3?eio(p(t,steps[i+1][0],steps[i+1][0]+.4)):0;
+   set(id,{tf:`translateX(${(1-inq)*-640+nx*640}px)`,o:1});});
+  // s1 highlight tap
+  const tap=p(t,5.4,6.1);
+  set('hl1',{background:tap>0?'#24496b':'#1c1c34',tf:`scale(${1+Math.sin(tap*Math.PI)*.06})`,boxShadow:tap>0?'0 0 0 4px #7cf7d4':'none'});
+  // s2 typing
+  const num='0770 123 4567';const n=Math.floor(cl((t-6.8)/0.85)*num.length);
+  $('typed').textContent=num.slice(0,n)+((Math.floor(t*4)%2&&n<num.length)?'|':'');
+  set('btn2',{tf:`scale(${1-Math.sin(p(t,7.75,8.0)*Math.PI)*.08})`});
+  // s3 otp
+  const code='48201';[...$('otp').children].forEach((d,i)=>{const a=8.55+i*.16;const q=back(p(t,a,a+.3));d.textContent=t>a?code[i]:'';d.style.transform=`scale(${t>a?q:1})`;d.style.borderColor=t>a?'#7cf7d4':'#3a3a60';});
+  // s4 face
+  const fq=eio(p(t,10.2,11.1));$('faceArc').setAttribute('stroke-dashoffset',1131*(1-fq));
+  $('scanline').style.top=(40+ (Math.sin(t*5)*.5+.5)*310)+'px';$('scanline').style.opacity=fq<1?1:0;
+ }
+
+ // ===== SCENE 4 (11.4-13.4) success
+ const s4on=t>11.4&&t<13.5; ['check','t4','t4b'].forEach(i=>vis(i,s4on));
+ if(s4on){
+  const out=eio(p(t,13.05,13.4));
+  const ci=el(p(t,11.45,12.2));
+  set('check',{tf:`translateY(-180px) scale(${ci*(1-out)}) rotate(${(1-cl(ci))*-120}deg)`});
+  $('checkPath').setAttribute('stroke-dashoffset',400*(1-eo(p(t,11.75,12.2))));
+  const a=back(p(t,11.8,12.3)),b=eo(p(t,12.0,12.5));
+  set('t4',{tf:`scale(${a}) translateY(${-out*200}px)`,o:cl(a)*(1-out)});
+  set('t4b',{tf:`translateY(${(1-b)*50}px)`,o:b*(1-out)});
+ }
+
+ // ===== SCENE 5 (13.2-15) tip + end
+ const s5on=t>13.2; ['tip','t5'].forEach(i=>vis(i,s5on));
+ if(s5on){
+  const a=back(p(t,13.25,13.8)),b=back(p(t,13.7,14.2));
+  const fo=p(t,14.75,15);
+  set('tip',{tf:`translateY(${(1-a)*400}px) rotateX(${(1-cl(a))*50}deg) scale(${.8+.2*cl(a)})`,o:cl(a)*(1-fo)});
+  set('t5',{tf:`scale(${b}) translateY(${Math.sin(t*3)*8}px)`,o:cl(b)*(1-fo)});
+ }
+
+ // flash at transitions
+ const fl=Math.max(...[2.3,4.7,11.5,13.3].map(b=>1-Math.abs(t-b)/0.08));
+ $('flash').style.opacity=cl(fl)*.85*(t<0.3?0:1);
+ // global fade in/out
+ if(t<0.12) $('flash').style.cssText+=';background:#000;opacity:'+(1-t/0.12);
+ else $('flash').style.background='#fff';
+}
+window.render=render;
+if(!/render=0/.test(location.search)){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%15);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
