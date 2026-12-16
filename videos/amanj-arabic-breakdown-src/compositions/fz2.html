@@ -1,0 +1,77 @@
+<template id="fz2-template">
+  <div data-composition-id="fz2" data-width="1080" data-height="1920" data-duration="5.8">
+
+    <div id="zw">
+      <img id="still" src="assets/fz2.png" alt="" />
+      <div id="dim"></div>
+      <svg id="lines" viewBox="0 0 1080 1920"><line id="ln0" x1="720" y1="590" x2="540" y2="430" /><circle id="dt0" cx="720" cy="590" r="14" /><circle id="rg0" class="ring" cx="720" cy="590" r="14" /><line id="ln1" x1="720" y1="995" x2="400" y2="880" /><circle id="dt1" cx="720" cy="995" r="14" /><circle id="rg1" class="ring" cx="720" cy="995" r="14" /><line id="ln2" x1="720" y1="1420" x2="520" y2="1100" /><circle id="dt2" cx="720" cy="1420" r="14" /><circle id="rg2" class="ring" cx="720" cy="1420" r="14" /></svg>
+      <div class="lab" id="lb0" style="left:540px; top:430px">
+        <div class="tag">بەشەکان</div><div class="m">الجزء الأول و الجزء الثاني</div><div class="s">پۆلی <span class='ltr'>12</span>ی ئامادەیی</div>
+      </div>
+      <div class="lab" id="lb1" style="left:400px; top:880px">
+        <div class="tag">لق</div><div class="m">زانستی و وێژەیی</div><div class="s">بۆ هەردوو بەش</div>
+      </div>
+      <div class="lab" id="lb2" style="left:520px; top:1100px">
+        <div class="tag">بەرهەمهێنەران</div><div class="m">م. ئومێد بشار ئاکرەیی</div><div class="s">م. بێوار مقداد ئاکرەیی</div>
+      </div>
+    </div>
+    <div id="flash"></div>
+    <div id="idx" class="mono"><span class="d"></span>FREEZE · 02 / 02</div>
+
+    <style>
+[data-composition-id="fz2"] { position:absolute; inset:0; overflow:hidden; direction:rtl;  }
+
+[data-composition-id="fz2"] .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+[data-composition-id="fz2"] .mono { font-family:"JB", monospace; direction:ltr; }
+[data-composition-id="fz2"] .w { display:block; overflow:hidden; padding:0.1em 0 0.3em; margin:-0.1em 0 -0.3em; }
+[data-composition-id="fz2"] .w > span { display:inline-block; }
+
+
+[data-composition-id="fz2"] #zw { position:absolute; inset:0; transform-origin:50% 45%; }
+[data-composition-id="fz2"] #still { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+[data-composition-id="fz2"] #dim { position:absolute; inset:0; background:rgba(5,8,12,0.28); }
+[data-composition-id="fz2"] #lines { position:absolute; inset:0; width:1080px; height:1920px; overflow:visible; }
+[data-composition-id="fz2"] line { stroke:#7fe3c6; stroke-width:4; stroke-dasharray:1200; }
+[data-composition-id="fz2"] circle { fill:#7fe3c6; }
+[data-composition-id="fz2"] .ring { fill:none; stroke:#7fe3c6; stroke-width:4; }
+[data-composition-id="fz2"] .lab { position:absolute; transform:translate(-50%,-50%); padding:14px 24px 18px; border-radius:12px; background:rgba(8,10,14,0.86);
+  border:2px solid rgba(127,227,198,0.85); text-align:right; white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,0.5); }
+[data-composition-id="fz2"] .tag { font-weight:700; font-size:28px; color:#7fe3c6; }
+[data-composition-id="fz2"] .m { font-weight:900; font-size:40px; line-height:1.35; color:#fff; }
+[data-composition-id="fz2"] .s { font-weight:700; font-size:30px; line-height:1.35; color:#cfd5dc; }
+[data-composition-id="fz2"] #flash { position:absolute; inset:0; background:#fff; }
+[data-composition-id="fz2"] #idx { position:absolute; left:130px; top:300px; display:flex; align-items:center; gap:12px; font-size:28px; color:#0c0f14;
+  background:#7fe3c6; padding:6px 14px; border-radius:6px; }
+[data-composition-id="fz2"] #idx .d { width:12px; height:12px; border-radius:2px; background:#0c0f14; }
+
+    </style>
+    <script>
+      (function () {
+        const R = '[data-composition-id="fz2"]';
+        const $ = s => R + ' ' + s;
+        const tl = gsap.timeline({ paused: true });
+
+tl.fromTo($('#flash'), { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0);
+tl.fromTo($('#zw'), { scale: 1 }, { scale: 1.045, duration: 5.8, ease: 'none' }, 0);
+tl.fromTo($('#dim'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+tl.fromTo($('#idx'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' }, 0.1);
+tl.fromTo($('#dt0'), { attr: { r: 0 } }, { attr: { r: 12 }, duration: 0.35, ease: 'back.out(3)' }, 0.5);
+tl.fromTo($('#rg0'), { attr: { r: 12 }, opacity: 1 }, { attr: { r: 46 }, opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.5);
+tl.fromTo($('#ln0'), { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 0.6);
+tl.fromTo($('#lb0'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 0.95);
+tl.fromTo($('#dt1'), { attr: { r: 0 } }, { attr: { r: 12 }, duration: 0.35, ease: 'back.out(3)' }, 2.0);
+tl.fromTo($('#rg1'), { attr: { r: 12 }, opacity: 1 }, { attr: { r: 46 }, opacity: 0, duration: 0.8, ease: 'power2.out' }, 2.0);
+tl.fromTo($('#ln1'), { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 2.1);
+tl.fromTo($('#lb1'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 2.45);
+tl.fromTo($('#dt2'), { attr: { r: 0 } }, { attr: { r: 12 }, duration: 0.35, ease: 'back.out(3)' }, 3.5);
+tl.fromTo($('#rg2'), { attr: { r: 12 }, opacity: 1 }, { attr: { r: 46 }, opacity: 0, duration: 0.8, ease: 'power2.out' }, 3.5);
+tl.fromTo($('#ln2'), { strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 3.6);
+tl.fromTo($('#lb2'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 3.95);
+
+        tl.set({}, {}, 5.8);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["fz2"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,67 @@
+<template id="endcard-template">
+  <div data-composition-id="endcard" data-width="1080" data-height="1920" data-duration="5.0">
+
+    <div id="hd">
+      <div class="w"><span class="k">بەراورد</span></div>
+      <div class="w"><span class="t">اللغة العربية <span class="ltr">12</span></span></div>
+    </div>
+    <div id="cols">
+      <div class="col" id="col0">
+        <div class="cv"><img src="assets/cov_blue.jpg" alt="" /></div>
+        <div class="nm">ئامانج ئومێد</div>
+        <div class="ln">چاپی هەشتەم · <span class="ltr">2026–2027</span></div>
+        <div class="ln hi">وەرگێڕان بۆ کوردی</div>
+      </div>
+      <div class="col" id="col1">
+        <div class="cv"><img src="assets/cov_green.jpg" alt="" /></div>
+        <div class="nm">ئومێد بشار و بێوار مقداد</div>
+        <div class="ln">چاپی یازدەهەم · <span class="ltr">2025–2026</span></div>
+        <div class="ln hi">زانستی و وێژەیی</div>
+      </div>
+    </div>
+    <div id="office"><span class="ol">بەردەستە لە</span><span class="on">مەکتەبی ئەلقیسارە</span></div>
+
+    <style>
+[data-composition-id="endcard"] { position:absolute; inset:0; overflow:hidden; direction:rtl; background:radial-gradient(120% 70% at 50% 30%, #17202a 0%, #07090d 75%); }
+
+[data-composition-id="endcard"] .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+[data-composition-id="endcard"] .mono { font-family:"JB", monospace; direction:ltr; }
+[data-composition-id="endcard"] .w { display:block; overflow:hidden; padding:0.1em 0 0.3em; margin:-0.1em 0 -0.3em; }
+[data-composition-id="endcard"] .w > span { display:inline-block; }
+
+
+[data-composition-id="endcard"] #hd { position:absolute; right:300px; left:120px; top:330px; }
+[data-composition-id="endcard"] .k { font-weight:700; font-size:28px; color:#0c0f14; background:#7fe3c6; padding:2px 16px 6px; border-radius:6px; }
+[data-composition-id="endcard"] .t { font-weight:900; font-size:72px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="endcard"] #cols { position:absolute; left:120px; right:180px; top:520px; display:flex; gap:24px; }
+[data-composition-id="endcard"] .col { flex:1; min-width:0; text-align:center; }
+[data-composition-id="endcard"] .cv { height:250px; border-radius:12px; overflow:hidden; margin-bottom:12px; border:2px solid rgba(127,227,198,0.5); }
+[data-composition-id="endcard"] .cv img { width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }
+[data-composition-id="endcard"] .nm { font-weight:900; font-size:32px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="endcard"] .ln { font-weight:700; font-size:28px; line-height:1.35; color:#c5ccd3; white-space:nowrap; }
+[data-composition-id="endcard"] .ln.hi { color:#7fe3c6; }
+[data-composition-id="endcard"] #office { position:absolute; left:200px; width:500px; top:950px; display:flex; flex-direction:column; align-items:center;
+  padding:8px 44px 12px; border-radius:16px; background:rgba(127,227,198,0.1); border:2px solid rgba(127,227,198,0.7); white-space:nowrap; }
+[data-composition-id="endcard"] .ol { font-weight:700; font-size:28px; color:#cfd5dc; }
+[data-composition-id="endcard"] .on { font-weight:900; font-size:50px; line-height:1.3; color:#7fe3c6; }
+
+    </style>
+    <script>
+      (function () {
+        const R = '[data-composition-id="endcard"]';
+        const $ = s => R + ' ' + s;
+        const tl = gsap.timeline({ paused: true });
+
+tl.fromTo($('#hd .w > span'), { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.1 }, 0.2);
+tl.fromTo($('#col0'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.4);
+tl.fromTo($('#col1'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.55);
+tl.fromTo($('.nm, .ln'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.06 }, 0.9);
+tl.fromTo($('#office'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(2)' }, 1.8);
+
+        tl.set({}, {}, 5.0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["endcard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

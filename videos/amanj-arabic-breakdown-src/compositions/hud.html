@@ -1,0 +1,80 @@
+<template id="hud-template">
+  <div data-composition-id="hud" data-width="1080" data-height="1920" data-duration="30.3">
+
+    <div id="vf" data-layout-allow-overflow>
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div id="cross"><i class="h"></i><i class="v"></i></div>
+    </div>
+    <div id="tc" class="mono" data-layout-allow-occlusion><span class="rec"></span><span id="tcv">00:00:00</span></div>
+    <div id="title">
+      <div class="w"><span class="k">ناساندن</span></div>
+      <div class="w"><span class="t">اللغة العربية <span class="ltr">12</span></span></div>
+      <div class="w"><span class="s">دوو ملزمە بۆ پۆلی <span class="ltr">12</span>ی ئامادەیی</span></div>
+      <div class="rule"></div>
+    </div>
+    <div id="both">
+      <div class="w"><span class="k">بەراورد</span></div>
+      <div class="w"><span class="t2">دوو هەڵبژاردە بۆ یەک بابەت</span></div>
+    </div>
+
+    <style>
+[data-composition-id="hud"] { position:absolute; inset:0; overflow:hidden; direction:rtl;  }
+
+[data-composition-id="hud"] .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+[data-composition-id="hud"] .mono { font-family:"JB", monospace; direction:ltr; }
+[data-composition-id="hud"] .w { display:block; overflow:hidden; padding:0.1em 0 0.3em; margin:-0.1em 0 -0.3em; }
+[data-composition-id="hud"] .w > span { display:inline-block; }
+
+
+[data-composition-id="hud"] #vf { position:absolute; left:110px; right:110px; top:250px; bottom:620px; }
+[data-composition-id="hud"] .c { position:absolute; width:70px; height:70px; border:0 solid rgba(255,255,255,0.9); }
+[data-composition-id="hud"] .tl { left:0; top:0; border-left-width:5px; border-top-width:5px; }
+[data-composition-id="hud"] .tr { right:0; top:0; border-right-width:5px; border-top-width:5px; }
+[data-composition-id="hud"] .bl { left:0; bottom:0; border-left-width:5px; border-bottom-width:5px; }
+[data-composition-id="hud"] .br { right:0; bottom:0; border-right-width:5px; border-bottom-width:5px; }
+[data-composition-id="hud"] #cross { position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px; opacity:0.7; }
+[data-composition-id="hud"] #cross .h { position:absolute; left:0; right:0; top:21px; height:2px; background:#fff; }
+[data-composition-id="hud"] #cross .v { position:absolute; top:0; bottom:0; left:21px; width:2px; background:#fff; }
+[data-composition-id="hud"] #tc { position:absolute; left:130px; top:300px; display:flex; align-items:center; gap:14px; font-size:28px; color:#fff;
+  background:rgba(0,0,0,0.45); padding:6px 14px; border-radius:6px; }
+[data-composition-id="hud"] #tc .rec { width:14px; height:14px; border-radius:50%; background:#ff3b30; }
+[data-composition-id="hud"] #tc .fps { color:#bfc5cc; font-size:20px; }
+[data-composition-id="hud"] #title { position:absolute; right:300px; top:900px; width:680px; }
+[data-composition-id="hud"] #title::before, [data-composition-id="hud"] #both::before { content:""; position:absolute; inset:-30px -36px -34px -36px; background:rgba(8,10,14,0.72); border-radius:14px; }
+[data-composition-id="hud"] #title > *, [data-composition-id="hud"] #both > * { position:relative; }
+[data-composition-id="hud"] .k { font-weight:700; font-size:28px; color:#0c0f14; background:#7fe3c6; padding:2px 16px 6px; border-radius:6px; }
+[data-composition-id="hud"] .t { font-weight:900; font-size:84px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="hud"] .t2 { font-weight:900; font-size:46px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="hud"] .s { font-weight:700; font-size:34px; color:#d6dbe1; white-space:nowrap; }
+[data-composition-id="hud"] .rule { height:4px; width:200px; background:#7fe3c6; margin-top:18px; transform-origin:100% 50%; }
+[data-composition-id="hud"] #both { position:absolute; right:300px; top:1030px; width:680px; }
+
+    </style>
+    <script>
+      (function () {
+        const R = '[data-composition-id="hud"]';
+        const $ = s => R + ' ' + s;
+        const tl = gsap.timeline({ paused: true });
+
+tl.fromTo($('#vf'), { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 0.1);
+tl.fromTo($('#tc'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+tl.fromTo($('#tc .rec'), { opacity: 1 }, { opacity: 0.15, duration: 0.5, ease: 'steps(1)', repeat: 58, yoyo: true }, 0.3);
+const tc = { v: 0 };
+tl.fromTo(tc, { v: 0 }, { v: 30.3, duration: 30.3, ease: 'none', onUpdate: () => {
+  const s = Math.floor(tc.v), f = Math.floor((tc.v - s) * 30);
+  document.querySelector($('#tcv')).textContent = '00:' + String(s).padStart(2, '0') + ':' + String(f).padStart(2, '0'); } }, 0);
+tl.fromTo($('#title'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
+tl.fromTo($('#title .w > span'), { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.1 }, 0.5);
+tl.fromTo($('#title .rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power3.out' }, 0.9);
+tl.to($('#title'), { opacity: 0, duration: 0.3 }, 3.6);
+tl.fromTo($('#both'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 23.6);
+tl.fromTo($('#both .w > span'), { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.1 }, 23.6);
+tl.to($('#both'), { opacity: 0, duration: 0.35 }, 28.6);
+
+        tl.set({}, {}, 30.3);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hud"] = tl;
+      })();
+    </script>
+  </div>
+</template>
