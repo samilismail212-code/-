@@ -6,7 +6,7 @@ function remap(T){for(let i=0;i<K.length-1;i++){const [T0,a0]=K[i],[T1,a1]=K[i+1
  const dT=T1-T0,da=a1-a0;const e=Math.min(E,da/2.2);const midT=dT-2*e,mida=da-2*e;const x=T-T0;
  if(x<e)return a0+x; if(x>dT-e)return a1-(dT-x); return a0+e+(x-e)*mida/midT;}}return 15;}
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
-await pg.goto(''file://'+__dirname+'/index.html?render=0');await pg.evaluate(()=>document.fonts.ready);
+await pg.goto('file://'+__dirname+'/index.html?render=0');await pg.evaluate(()=>document.fonts.ready);
 const out='/tmp/claude-0/s/632354235350/scratchpad/f30/';require('fs').mkdirSync(out,{recursive:true});
 for(let i=0;i<900;i++){await pg.evaluate(t=>render(t),remap(i/30));await pg.screenshot({path:out+'f'+String(i).padStart(4,'0')+'.png'});}
 await b.close();})();
