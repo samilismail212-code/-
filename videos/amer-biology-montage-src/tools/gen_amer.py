@@ -13,11 +13,11 @@ TITLE_KU = "زیندەوەرزانی 12"
 NAME_KU = "مامۆستا عامر بایۆلۆجی"
 
 CHIPS = [  # id, in, out, main, sub
-    ("c1", 6.2, 11.3, "الكورس الثاني", "متوفر الآن"),
-    ("c2", 11.8, 18.6, "الكورس الأول", "متوفر الآن"),
-    ("c3", 21.5, 29.6, "فلاش كارت", "للصف 12"),
-    ("c4", 30.0, 36.4, "الرسوم الوزارية", "بالألوان"),
-    ("c5", 37.0, 40.9, "متوفرة الآن", "في المكتب"),
+    ("c1", 6.2, 11.3, "وەرزی دووەم", "ئێستا بەردەستە"),
+    ("c2", 11.8, 18.6, "وەرزی یەکەم", "ئێستا بەردەستە"),
+    ("c3", 21.5, 29.6, "فلاش کارت", "بۆ پۆلی 12"),
+    ("c4", 30.0, 36.4, "ڕەسمە وەزارییەکان", "بە ڕەنگاوڕەنگ"),
+    ("c5", 37.0, 40.9, "ئێستا بەردەستە", "لە مەکتەب"),
 ]
 
 CHECK = ('<svg viewBox="0 0 100 100"><path d="M24 52 L43 70 L78 32" fill="none" stroke="#120c02" stroke-width="12" '
@@ -78,7 +78,7 @@ tl.to($('#{c}'), {{ opacity: 0, x: -120, duration: 0.3, ease: 'power3.in' }}, {b
 comp("ovl", VID, f"""
     <div id="ov-shade"></div>
     <div class="stage" id="ov-title" style="top:330px">
-      <div class="kick">الصف <span class="ltr">12</span> · <span class="ltr">2027</span></div>
+      <div class="kick">پۆلی <span class="ltr">12</span> · <span class="ltr">2027</span></div>
       <div class="ttl gold" id="ov-t">{TITLE_KU}</div>
       <div class="who">{words(NAME_KU)}</div>
     </div>
@@ -118,8 +118,8 @@ comp("endcard", END_DUR, f"""
     <div class="stage" id="en-copy" style="top:720px">
       <div class="ttl gold" id="en-t">{TITLE_KU}</div>
       <div class="who" id="en-who">{NAME_KU}</div>
-      <div class="pill" id="en-pill">متوفرة الآن</div>
-      <div class="office" id="en-office"><span class="ol">تجدها في</span><span class="on">مكتب القيثارة</span></div>
+      <div class="pill" id="en-pill">ئێستا بەردەستە</div>
+      <div class="office" id="en-office"><span class="ol">بەردەستە لە</span><span class="on">مەکتەبی ئەلقیسارە</span></div>
     </div>
     <div id="en-flash"></div>
 """, """
