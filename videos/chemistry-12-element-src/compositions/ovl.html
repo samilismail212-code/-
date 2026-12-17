@@ -1,0 +1,101 @@
+<template id="ovl-template">
+  <div data-composition-id="ovl" data-width="1080" data-height="1920" data-duration="29.7">
+
+    <div id="tile">
+      <div id="front" class="face">
+        <div class="an lat">12</div><div class="sym lat">Mg</div><div class="nm lat">Magnesium</div><div class="am lat">24.305</div>
+      </div>
+      <div id="back" class="face">
+        <div class="an lat">12</div><div class="sym ku">کیمیا</div><div class="nm lat">CHEMISTRY</div><div class="am">پۆلی <span class="lat">12</span></div>
+      </div>
+    </div>
+    <div id="caps">
+      <div class="cap" id="cap1">ژمارەی ئەتۆمی <span class="lat">12</span> ← مەگنیسیۆم</div>
+      <div class="cap" id="cap2">و پۆلی <span class="lat">12</span> ← ...</div>
+    </div>
+    <div id="print">
+      <div class="ph"><svg class="hex" viewBox="0 0 120 120"><path d="M60 8 L105 34 L105 86 L60 112 L15 86 L15 34 Z"/><path class="in" d="M60 22 L93 41 M93 79 L60 98 M27 79 L27 41"/></svg><span class="pt">زانیاری کتێب</span><span class="pid lat">REF-CHEM-12</span></div>
+        <div class="ln" id="l0"><span class="k">بابەت</span><span class="dots"></span><span class="v">کیمیا · <span class='lat'>CHEMISTRY</span></span></div>
+        <div class="ln" id="l1"><span class="k">پۆل</span><span class="dots"></span><span class="v"><span class='lat'>12</span></span></div>
+        <div class="ln" id="l2"><span class="k">زنجیرە</span><span class="dots"></span><span class="v"><span class='lat'>MASTER'S DEGREE</span></span></div>
+        <div class="ln" id="l3"><span class="k">دەزگا</span><span class="dots"></span><span class="v"><span class='lat'>MASTERLY</span></span></div>
+    </div>
+    <div id="off"><span class="ol">بەردەستە لە</span><span class="on">مەکتەبی ئەلقیسارە</span></div>
+    <div id="fade"></div>
+
+    <style>
+[data-composition-id="ovl"] { position:absolute; inset:0; overflow:hidden; direction:rtl; }
+
+[data-composition-id="ovl"] .lat { font-family:"JB", monospace; direction:ltr; unicode-bidi:isolate; display:inline-block; }
+[data-composition-id="ovl"] #tile { position:absolute; right:200px; top:300px; width:250px; height:268px; border-radius:10px; background:rgba(14,10,40,0.82);
+  border:4px solid #35e0f0; }
+[data-composition-id="ovl"] .face { position:absolute; inset:0; padding:14px 18px; transform-origin:50% 50%; color:#fff; }
+[data-composition-id="ovl"] #back { transform:scaleX(0); }
+[data-composition-id="ovl"] .an { position:absolute; left:18px; top:12px; font-size:34px; color:#35e0f0; }
+[data-composition-id="ovl"] .sym { position:absolute; left:0; right:0; top:58px; text-align:center; font-size:92px; line-height:1; font-weight:900; }
+[data-composition-id="ovl"] .sym.ku { font-family:"NS", sans-serif; font-size:62px; top:52px; }
+[data-composition-id="ovl"] #back .nm { top:160px; }
+[data-composition-id="ovl"] #back .am { top:196px; font-family:"NS", sans-serif; }
+[data-composition-id="ovl"] .nm { position:absolute; left:0; right:0; top:168px; text-align:center; font-size:28px; }
+[data-composition-id="ovl"] .am { position:absolute; left:0; right:0; top:204px; text-align:center; font-size:28px; color:#cbd2ff; font-weight:700; }
+[data-composition-id="ovl"] #caps { position:absolute; right:200px; top:580px; width:700px; text-align:right; }
+[data-composition-id="ovl"] .cap { display:block; width:max-content; margin:0 0 12px auto; font-weight:900; font-size:40px; color:#fff; background:rgba(14,10,40,0.78);
+  padding:8px 22px 14px; border-radius:8px; border-right:6px solid #35e0f0; white-space:nowrap; }
+[data-composition-id="ovl"] #print { position:absolute; left:120px; top:845px; width:540px; padding:20px 26px 22px; border-radius:10px; background:rgba(10,8,28,0.86);
+  border:2px solid rgba(53,224,240,0.7); }
+[data-composition-id="ovl"] .ph { display:flex; align-items:center; gap:14px; padding-bottom:12px; margin-bottom:8px; border-bottom:2px dashed rgba(53,224,240,0.5); }
+[data-composition-id="ovl"] .hex { width:46px; height:46px; flex:none; }
+[data-composition-id="ovl"] .hex path { fill:none; stroke:#35e0f0; stroke-width:6; stroke-dasharray:400; stroke-linejoin:round; }
+[data-composition-id="ovl"] .pt { font-weight:900; font-size:34px; color:#fff; }
+[data-composition-id="ovl"] .pid { margin-inline-start:auto; font-size:28px; color:#35e0f0; }
+[data-composition-id="ovl"] .ln { display:flex; align-items:baseline; gap:10px; padding:0; white-space:nowrap; }
+[data-composition-id="ovl"] .k { font-weight:700; font-size:30px; color:#9aa3d6; }
+[data-composition-id="ovl"] .dots { flex:1; border-bottom:3px dotted rgba(154,163,214,0.5); transform:translateY(-8px); }
+[data-composition-id="ovl"] .v { font-weight:900; font-size:32px; color:#fff; }
+[data-composition-id="ovl"] .v .lat { font-size:28px; }
+[data-composition-id="ovl"] #off { position:absolute; left:120px; top:960px; display:flex; flex-direction:column; padding:12px 30px 18px; border-radius:10px;
+  background:rgba(10,8,28,0.86); border:2px solid #35e0f0; }
+[data-composition-id="ovl"] .ol { font-weight:700; font-size:30px; color:#35e0f0; }
+[data-composition-id="ovl"] .on { font-weight:900; font-size:60px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="ovl"] #fade { position:absolute; inset:0; background:#000; opacity:0; }
+
+    </style>
+    <script>
+      (function () {
+        const R = '[data-composition-id="ovl"]';
+        const $ = s => R + ' ' + s;
+        const tl = gsap.timeline({ paused: true });
+
+// element tile: Mg facts first
+tl.fromTo($('#tile'), { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)' }, 1.0);
+tl.fromTo($('#cap1'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }, 1.7);
+tl.fromTo($('#cap2'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }, 4.8);
+tl.to($('#caps'), { opacity: 0, duration: 0.35 }, 9.2);
+// flip: front squeezes, back opens
+tl.to($('#front'), { scaleX: 0, duration: 0.22, ease: 'power2.in' }, 9.6);
+tl.fromTo($('#back'), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'back.out(2)' }, 9.82);
+tl.fromTo($('#tile'), { boxShadow: '0 0 0px rgba(53,224,240,0)' }, { boxShadow: '0 0 60px rgba(53,224,240,0.9)', duration: 0.25, yoyo: true, repeat: 1 }, 9.799999999999999);
+// printout
+tl.fromTo($('#print'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 10.8);
+tl.fromTo($('#print .hex path'), { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 11.0);
+tl.fromTo($('#print .hex'), { rotation: 0 }, { rotation: 60, duration: 13.6, ease: 'none' }, 11.0);
+tl.fromTo($('#l0'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.7, ease: 'steps(14)' }, 11.4);
+tl.fromTo($('#l0 .v'), { color: '#35e0f0' }, { color: '#ffffff', duration: 0.8 }, 12.1);
+tl.fromTo($('#l1'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.7, ease: 'steps(14)' }, 12.700000000000001);
+tl.fromTo($('#l1 .v'), { color: '#35e0f0' }, { color: '#ffffff', duration: 0.8 }, 13.4);
+tl.fromTo($('#l2'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.7, ease: 'steps(14)' }, 14.0);
+tl.fromTo($('#l2 .v'), { color: '#35e0f0' }, { color: '#ffffff', duration: 0.8 }, 14.7);
+tl.fromTo($('#l3'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.7, ease: 'steps(14)' }, 15.3);
+tl.fromTo($('#l3 .v'), { color: '#35e0f0' }, { color: '#ffffff', duration: 0.8 }, 16.0);
+tl.to($('#tile'), { opacity: 0, scale: 0.8, duration: 0.4, ease: 'power2.in' }, 24.9);
+tl.to($('#print'), { opacity: 0, y: 30, duration: 0.4, ease: 'power2.in' }, 24.9);
+tl.fromTo($('#off'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(2)' }, 25.4);
+tl.fromTo($('#off .on'), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.8, ease: 'power2.out' }, 25.7);
+tl.fromTo($('#fade'), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.in' }, 29.2);
+        tl.set({}, {}, 29.7);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["ovl"] = tl;
+      })();
+    </script>
+  </div>
+</template>
