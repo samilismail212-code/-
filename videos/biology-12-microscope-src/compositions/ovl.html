@@ -1,0 +1,102 @@
+<template id="ovl-template">
+  <div data-composition-id="ovl" data-width="1080" data-height="1920" data-duration="48.2">
+
+    <div id="iris" data-layout-allow-overflow></div>
+    <svg id="ret" viewBox="0 0 1080 1920">
+      <circle cx="540" cy="840" r="444.0" class="ring"/>
+      <line x1="120.0" y1="840" x2="960.0" y2="840"/><line x1="540" y1="420.0" x2="540" y2="1260.0"/>
+      <line x1="240" y1="814" x2="240" y2="866"/><line x1="270" y1="826" x2="270" y2="854"/><line x1="300" y1="826" x2="300" y2="854"/><line x1="330" y1="826" x2="330" y2="854"/><line x1="360" y1="826" x2="360" y2="854"/><line x1="390" y1="814" x2="390" y2="866"/><line x1="420" y1="826" x2="420" y2="854"/><line x1="450" y1="826" x2="450" y2="854"/><line x1="480" y1="826" x2="480" y2="854"/><line x1="510" y1="826" x2="510" y2="854"/><line x1="540" y1="814" x2="540" y2="866"/><line x1="570" y1="826" x2="570" y2="854"/><line x1="600" y1="826" x2="600" y2="854"/><line x1="630" y1="826" x2="630" y2="854"/><line x1="660" y1="826" x2="660" y2="854"/><line x1="690" y1="814" x2="690" y2="866"/><line x1="720" y1="826" x2="720" y2="854"/><line x1="750" y1="826" x2="750" y2="854"/><line x1="780" y1="826" x2="780" y2="854"/><line x1="810" y1="826" x2="810" y2="854"/><line x1="840" y1="814" x2="840" y2="866"/>
+    </svg>
+    <div id="hud">
+      <div class="mag lat"><span id="mg">×40</span></div>
+      <div class="bar"><i id="sb"></i><span id="sbt" class="lat">1000 µm</span></div>
+    </div>
+    <div class="slide" id="s0">
+      <div class="frost"><span class="lat">00</span></div>
+      <div class="tx"><div class="t">زیندەوەرزانی <span class='lat'>12</span></div><div class="s">ئامادەکرنا مامۆستا احمد طه</div></div>
+    </div>
+    <div class="slide" id="s1">
+      <div class="frost"><span class="lat">01</span></div>
+      <div class="tx"><div class="t">زیندەوەرزانی · <span class='lat'>BIOLOGY</span></div><div class="s">کورسی دووێ · <span class='lat'>2027</span></div></div>
+    </div>
+    <div class="slide" id="s2">
+      <div class="frost"><span class="lat">02</span></div>
+      <div class="tx"><div class="t"><span class='lat'>TEST BANK</span></div><div class="s">پرسیار و بەرسڤ</div></div>
+    </div>
+    <div class="slide" id="s3">
+      <div class="frost"><span class="lat">03</span></div>
+      <div class="tx"><div class="t"><span class='lat'>BIOLOGY</span> · زیندەوەرزانی</div><div class="s">چاپی <span class='lat'>2027</span></div></div>
+    </div>
+    <div class="slide" id="s4">
+      <div class="frost"><span class="lat">01–03</span></div>
+      <div class="tx"><div class="t">سێ کتێب · یەک مامۆستا</div><div class="s">مامۆستا احمد طه</div></div>
+    </div>
+    <div class="slide" id="s5">
+      <div class="frost"><span class="lat">✓</span></div>
+      <div class="tx"><div class="s">بەردەستە لە</div><div class="t">مەکتەبی ئەلقیسارە</div></div>
+    </div>
+    <div id="fade"></div>
+    <style>
+[data-composition-id="ovl"] { position:absolute; inset:0; overflow:hidden; direction:rtl; }
+
+[data-composition-id="ovl"] .lat { font-family:"JB", monospace; direction:ltr; unicode-bidi:isolate; display:inline-block; }
+[data-composition-id="ovl"] #iris { position:absolute; left:540px; top:840px; width:900px; height:900px; border-radius:50%; border:3px solid rgba(255,255,255,0.18); }
+[data-composition-id="ovl"] #ret { position:absolute; inset:0; width:1080px; height:1920px; }
+[data-composition-id="ovl"] #ret line, [data-composition-id="ovl"] #ret .ring { stroke:rgba(150,255,200,0.9); stroke-width:2; fill:none; }
+[data-composition-id="ovl"] #hud { position:absolute; left:130px; top:300px; display:flex; align-items:center; gap:22px; direction:ltr; }
+[data-composition-id="ovl"] .mag { font-size:44px; color:#96ffc8; background:rgba(0,0,0,0.55); padding:4px 16px; border-radius:8px; transform-origin:0 50%; }
+[data-composition-id="ovl"] .bar { display:flex; flex-direction:column; gap:4px; }
+[data-composition-id="ovl"] #sb { display:block; width:300px; height:8px; background:#96ffc8; border-left:3px solid #fff; border-right:3px solid #fff; }
+[data-composition-id="ovl"] #sbt { font-size:28px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.8); }
+[data-composition-id="ovl"] .slide { position:absolute; left:120px; width:660px; top:1050px; height:170px; display:flex; flex-direction:row; border-radius:10px;
+  background:linear-gradient(180deg, rgba(220,240,255,0.30), rgba(200,225,245,0.18)); border:2px solid rgba(255,255,255,0.55);
+  box-shadow:0 18px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.6); opacity:0; }
+[data-composition-id="ovl"] .frost { flex:none; width:150px; display:flex; align-items:center; justify-content:center; background:rgba(245,245,240,0.92);
+  border-radius:0 8px 8px 0; color:#1c2a24; font-size:40px; font-weight:900; }
+[data-composition-id="ovl"] .tx { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 26px; background:rgba(5,12,10,0.6); border-radius:8px 0 0 8px; }
+[data-composition-id="ovl"] .t { font-weight:900; font-size:46px; line-height:1.3; color:#fff; white-space:nowrap; }
+[data-composition-id="ovl"] .t .lat { font-size:40px; }
+[data-composition-id="ovl"] .s { font-weight:700; font-size:30px; line-height:1.35; color:#96ffc8; white-space:nowrap; }
+[data-composition-id="ovl"] .s .lat { font-size:28px; }
+[data-composition-id="ovl"] #fade { position:absolute; inset:0; background:#000; opacity:0; }
+
+    </style>
+    <script>
+      (function () {
+        const R = '[data-composition-id="ovl"]';
+        const $ = s => R + ' ' + s;
+        const tl = gsap.timeline({ paused: true });
+
+gsap.set($('#iris'), { xPercent: -50, yPercent: -50 });
+tl.fromTo($('#iris'), { width: 40, height: 40, boxShadow: '0 0 0 2400px rgba(0,0,0,1)' },
+  { width: 900, height: 900, boxShadow: '0 0 0 2400px rgba(0,0,0,0.62)', duration: 1.4, ease: 'expo.out' }, 0.1);
+tl.fromTo($('#ret'), { opacity: 0 }, { opacity: 0.5, duration: 0.8 }, 0.8);
+tl.fromTo($('#hud'), { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.9);
+function slideIn(sel, t) {
+  tl.fromTo($(sel), { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, t);
+  tl.fromTo($(sel + ' .tx > div'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.1 }, t + 0.3);
+}
+function slideOut(sel, t) { tl.to($(sel), { opacity: 0, x: 260, duration: 0.4, ease: 'power2.in' }, t); }
+slideIn('#s0', 0.9); slideOut('#s0', 3.1);
+slideIn('#s1', 4.0); slideOut('#s1', 22.5);
+slideIn('#s2', 23.9); slideOut('#s2', 30.0);
+tl.to($('#sb'), { width: 240, duration: 0.6, ease: 'power2.inOut' }, 23.5);
+tl.call(() => { document.querySelector($('#mg')).textContent = '×100'; document.querySelector($('#sbt')).textContent = '400 µm'; }, null, 23.8);
+tl.fromTo($('#hud .mag'), { scale: 1.25 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 23.8);
+slideIn('#s3', 31.4); slideOut('#s3', 40.2);
+tl.to($('#sb'), { width: 150, duration: 0.6, ease: 'power2.inOut' }, 31.0);
+tl.call(() => { document.querySelector($('#mg')).textContent = '×400'; document.querySelector($('#sbt')).textContent = '100 µm'; }, null, 31.3);
+tl.fromTo($('#hud .mag'), { scale: 1.25 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 31.3);
+tl.call(() => { document.querySelector($('#mg')).textContent = '×40'; document.querySelector($('#sbt')).textContent = '1000 µm'; }, null, 0.05);
+slideIn('#s4', 41.0); slideOut('#s4', 44.2);
+slideIn('#s5', 44.5);
+tl.to($('#iris'), { width: 2400, height: 2400, duration: 1.2, ease: 'power2.in' }, 41.0);
+tl.to($('#ret'), { opacity: 0, duration: 0.6 }, 41.0);
+tl.fromTo($('#fade'), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.in' }, 47.7);
+        tl.set({}, {}, 48.2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["ovl"] = tl;
+      })();
+    </script>
+  </div>
+</template>
