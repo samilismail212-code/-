@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(fonts/cairo-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06070f}
+body{font-family:CairoL,Cairo,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:1800px}
+.abs{position:absolute}
+#bg{position:absolute;inset:-200px;background:radial-gradient(circle at 50% 40%,#10324a 0%,#0a1224 45%,#04050b 80%)}
+.blob{position:absolute;border-radius:50%;filter:blur(130px);opacity:.5}
+#grid{position:absolute;inset:-400px;background-image:linear-gradient(rgba(90,200,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(90,200,255,.08) 2px,transparent 2px);background-size:120px 120px}
+.scene{position:absolute;inset:0;display:none}
+.T{font-family:Cairo;font-weight:900;text-align:center;white-space:nowrap;line-height:1.3;left:0;right:0;position:absolute}
+.grad{background:linear-gradient(90deg,#ffd23f,#ff8a3d);-webkit-background-clip:text;color:transparent;padding:10px 0 40px}
+.chip{display:inline-flex;align-items:center;gap:18px;padding:22px 44px;border-radius:70px;font-family:Cairo;font-weight:900;font-size:58px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)}
+.phone{position:absolute;left:50%;top:50%;width:640px;height:1220px;margin:-610px 0 0 -320px;border-radius:92px;background:#f4f1ea;border:16px solid #15151f;box-shadow:0 80px 160px rgba(0,0,0,.7),0 0 0 4px #3a3a4e;overflow:hidden;color:#1b1b24;font-family:Cairo}
+.phone.dark{background:#111322;color:#fff}
+.notch{position:absolute;top:22px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#000;z-index:5}
+.scr{position:absolute;inset:0;padding:110px 44px 40px}
+.hdr{font-size:54px;font-weight:900;margin-bottom:34px}
+.row{height:104px;border-radius:26px;background:#fff;margin-bottom:18px;display:flex;align-items:center;padding:0 30px;font-size:36px;font-weight:700;gap:22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.row i{width:52px;height:52px;border-radius:16px;display:inline-block;flex:none}
+.row.hl{background:#fff4d6;box-shadow:0 0 0 5px #ff9d2e}
+.badge{position:absolute;left:50%;top:150px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:linear-gradient(135deg,#ffd23f,#ff8a3d);color:#1a1000;font-family:CairoL;font-weight:900;font-size:92px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 90px rgba(255,170,60,.6)}
+.cap{position:absolute;left:40px;right:40px;top:1620px;font-family:Cairo;font-weight:900;font-size:56px;text-align:center;line-height:1.45;text-shadow:0 10px 40px rgba(0,0,0,.7)}
+.cap b{color:#ffd23f}
+.ripple{position:absolute;border-radius:50%;border:8px solid #ff8a3d;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);background:#2b2b36;color:#fff;font-size:34px;font-weight:700;padding:22px 40px;border-radius:40px;white-space:nowrap}
+.tog{width:170px;height:96px;border-radius:48px;position:relative;flex:none}
+.tog .k{position:absolute;top:10px;width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.particle{position:absolute;border-radius:50%}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:4px solid #ffd23f}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}
+.bar{position:absolute;border-radius:20px}
+#prog{position:absolute;left:60px;right:60px;top:70px;height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+#prog div{height:100%;background:linear-gradient(90deg,#ffd23f,#ff8a3d);border-radius:6px}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="bg"></div>
+ <div class="blob" id="b1" style="width:900px;height:900px;background:#ff8a3d"></div>
+ <div class="blob" id="b2" style="width:900px;height:900px;background:#1f6bff"></div>
+ <div class="blob" id="b3" style="width:700px;height:700px;background:#19d3a8"></div>
+ <div id="grid"></div>
+ <div id="bars"></div><div id="rings"></div><div id="parts"></div>
+
+ <!-- A: hook -->
+ <div class="scene" id="A">
+  <div class="T" id="a1" style="top:330px;font-size:84px;color:#9fc4ff">تطبيقك ما يشتغل؟</div>
+  <div class="T grad" id="a2" style="top:470px;font-size:200px">نفطكم</div>
+  <div class="T" id="a3" style="top:760px"><span class="chip">⛽ نفطكم</span>&nbsp;&nbsp;<span class="chip">💳 سوبر كي</span></div>
+  <div class="T" id="a4" style="top:900px"><span class="chip">📱 كل التطبيقات العراقية</span></div>
+  <div class="T" id="a5" style="top:1180px;font-size:120px;color:#ff4d5e">!خطأ</div>
+  <div class="T" id="a6" style="top:1380px;font-size:60px;color:#c9d6ff">الحل بخطوات بسيطة 👇</div>
+ </div>
+
+ <!-- B: error screen -->
+ <div class="scene" id="B">
+  <div class="phone" id="bp"><div class="notch"></div>
+   <div class="scr" style="display:flex;flex-direction:column;align-items:center;padding-top:200px">
+    <svg width="260" height="230" viewBox="0 0 260 230" id="warn"><path d="M130 10 L250 220 L10 220 Z" fill="#ff3b4e" stroke="#ff3b4e" stroke-width="16" stroke-linejoin="round"/><rect x="118" y="80" width="24" height="80" rx="12" fill="#fff"/><circle cx="130" cy="190" r="14" fill="#fff"/></svg>
+    <div style="font-size:44px;font-weight:900;text-align:center;margin-top:50px;line-height:1.5">لا يمكن تشغيل التطبيق<br>على هذا الجهاز</div>
+    <div style="margin-top:40px;background:#ffe3e6;color:#c4202f;border-radius:24px;padding:24px 30px;font-size:30px;font-weight:700;text-align:center;line-height:1.6">تم اكتشاف تفعيل خيارات المطورين<br>أو تصحيح USB</div>
+    <div style="margin-top:auto;margin-bottom:70px;width:100%;height:110px;border-radius:55px;background:#40c463;color:#fff;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center">إعادة المحاولة</div>
+   </div>
+  </div>
+  <div class="cap" id="bc" style="top:1680px">السبب: <b>خيارات المطورين</b> مفعّلة في هاتفك</div>
+  <div class="T" id="bt" style="top:120px;font-size:80px;color:#ff4d5e">⚠ المشكلة</div>
+ </div>
+
+ <!-- C: solution intro -->
+ <div class="scene" id="C">
+  <div class="T" id="c1" style="top:620px;font-size:110px">الحل في</div>
+  <div class="T grad" id="c2" style="top:760px;font-size:330px;font-family:CairoL;line-height:1">4</div>
+  <div class="T" id="c3" style="top:1180px;font-size:110px">خطوات</div>
+  <div class="T" id="c4" style="top:1400px;font-size:52px;color:#9fc4ff">بدون برامج · بدون فورمات</div>
+ </div>
+
+ <!-- D: step 1 -->
+ <div class="scene" id="D">
+  <div class="phone" id="dp"><div class="notch"></div>
+   <div class="scr" id="d_s1"><div class="hdr">الإعدادات</div>
+    <div class="row"><i style="background:#4b8bff"></i>الشبكة والإنترنت</div>
+    <div class="row"><i style="background:#ffb020"></i>الشاشة</div>
+    <div class="row"><i style="background:#9b59ff"></i>الصوت</div>
+    <div class="row"><i style="background:#2ec27e"></i>التطبيقات</div>
+    <div class="row" id="d_hl"><i style="background:#ff6b3d"></i>هاتفي</div>
+    <div class="row"><i style="background:#888"></i>النظام</div>
+   </div>
+   <div class="scr" id="d_s2"><div class="hdr">→ هاتفي</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px">
+     <div class="row" style="flex-direction:column;justify-content:center;gap:0;height:150px;font-size:30px"><span style="color:#888">RAM</span><b style="font-family:CairoL">8 GB</b></div>
+     <div class="row" style="flex-direction:column;justify-content:center;gap:0;height:150px;font-size:30px"><span style="color:#888">ROM</span><b style="font-family:CairoL">256 GB</b></div>
+    </div>
+    <div class="row" id="d_ver" style="height:170px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><span style="color:#888;font-size:30px">إصدار النظام</span><b style="font-family:CairoL;font-size:40px;direction:ltr">OS V13.0.0</b></div>
+    <div class="row">معلومات قانونية</div>
+    <div class="row">بطاقة الضمان</div>
+    <div id="d_rip"></div>
+    <div class="abs" id="d_cnt" style="left:60px;top:420px;width:180px;height:110px;border-radius:55px;background:#ff8a3d;color:#fff;font-family:CairoL;font-weight:900;font-size:70px;display:flex;align-items:center;justify-content:center;direction:ltr">×0</div>
+   </div>
+  </div>
+  <div class="badge" id="dbadge">1</div>
+  <div class="cap" id="dcap"></div>
+ </div>
+
+ <!-- E: step 2 pattern -->
+ <div class="scene" id="E">
+  <div class="phone" id="ep"><div class="notch"></div>
+   <div class="scr" style="display:flex;flex-direction:column;align-items:center;padding-top:200px">
+    <div style="font-size:90px">🔒</div>
+    <div style="font-size:42px;font-weight:900;margin:10px 0 50px">ارسم النمط</div>
+    <svg width="480" height="480" id="pat" style="overflow:visible">
+     <polyline id="pline" fill="none" stroke="#ff8a3d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" points=""/>
+     <g id="pdots"></g>
+    </svg>
+    <div class="toast" id="etoast">لقد أصبحت الآن مطور برامج! 🎉</div>
+   </div>
+  </div>
+  <div class="badge" id="ebadge">2</div>
+  <div class="cap" id="ecap">أدخل رمز القفل للتأكيد</div>
+ </div>
+
+ <!-- F: step 3 system -->
+ <div class="scene" id="F">
+  <div class="phone" id="fp"><div class="notch"></div>
+   <div class="scr" id="f_s1"><div class="hdr">الإعدادات</div>
+    <div class="row"><i style="background:#4b8bff"></i>الشبكة والإنترنت</div>
+    <div class="row"><i style="background:#ffb020"></i>الشاشة</div>
+    <div class="row"><i style="background:#2ec27e"></i>التطبيقات</div>
+    <div class="row"><i style="background:#ff6b3d"></i>هاتفي</div>
+    <div class="row" id="f_hl1"><i style="background:#666"></i>النظام</div>
+   </div>
+   <div class="scr" id="f_s2"><div class="hdr">→ النظام</div>
+    <div class="row">نظام التنقل</div>
+    <div class="row">تحديث النظام</div>
+    <div class="row">نسخ احتياطي</div>
+    <div class="row">إعادة تعيين الهاتف</div>
+    <div class="row">دليل المستخدم</div>
+    <div class="row" id="f_hl2"><i style="background:#2ec27e"></i>خيارات مطور البرامج</div>
+   </div>
+  </div>
+  <div class="badge" id="fbadge">3</div>
+  <div class="cap" id="fcap">الإعدادات ← <b>النظام</b> ← <b>خيارات مطور البرامج</b></div>
+ </div>
+
+ <!-- G: step 4 toggle -->
+ <div class="scene" id="G">
+  <div class="phone" id="gp"><div class="notch"></div>
+   <div class="scr"><div class="hdr">→ خيارات المطورين</div>
+    <div class="row" id="g_row" style="height:170px;justify-content:space-between">
+     <span style="font-size:36px;line-height:1.4">استخدام ميزة<br>"خيارات المطورين"</span>
+     <div class="tog" id="g_tog"><div class="k" id="g_k"></div></div>
+    </div>
+    <div style="opacity:.35">
+     <div class="row">تصحيح USB</div><div class="row">كلمة مرور النسخ الاحتياطي</div><div class="row">البقاء في الوضع النشط</div><div class="row">إلغاء قفل المصنع</div>
+    </div>
+   </div>
+  </div>
+  <div class="badge" id="gbadge">4</div>
+  <div class="cap" id="gcap">أطفئ <b>خيارات المطورين</b> ⬅ OFF</div>
+  <div class="abs" id="g_big" style="left:50%;top:50%;font-family:CairoL;font-weight:900;font-size:200px;color:#ffd23f;background:rgba(6,7,15,.85);padding:0 70px;border-radius:60px;border:6px solid #ffd23f;line-height:1.3;box-shadow:0 0 80px rgba(255,200,60,.5)">OFF</div>
+ </div>
+
+ <!-- H: success -->
+ <div class="scene" id="H">
+  <div class="phone" id="hp"><div class="notch"></div>
+   <div class="scr" style="display:flex;flex-direction:column;align-items:center;padding-top:260px">
+    <svg width="320" height="320" viewBox="0 0 320 320" id="hchk"><rect x="20" y="20" width="280" height="280" rx="70" fill="#40c463"/><path id="hpath" d="M95 165 L145 215 L230 115" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"/></svg>
+    <div style="font-size:50px;font-weight:900;margin-top:60px">قدّم طلبك بسهولة</div>
+    <div style="font-size:30px;color:#777;margin-top:20px;text-align:center">التطبيق يعمل الآن بشكل طبيعي</div>
+   </div>
+  </div>
+  <div class="T" id="h1" style="top:130px;font-size:96px">✓ اشتغل!</div>
+  <div class="cap" id="hcap">افتح التطبيق من جديد</div>
+  <div class="T grad" id="h2" style="top:560px;font-size:150px">اشتغل ✓</div>
+  <div class="T" id="h3" style="top:820px"><span class="chip">⛽ نفطكم</span>&nbsp;&nbsp;<span class="chip">💳 سوبر كي</span></div>
+  <div class="T" id="h4" style="top:960px"><span class="chip">📱 كل التطبيقات العراقية</span></div>
+  <div class="T" id="h5" style="top:1240px;font-size:56px;color:#9fc4ff;line-height:1.6">شارك الفيديو مع من<br>يواجه نفس المشكلة 🔁</div>
+ </div>
+
+ <div id="prog"><div id="progf"></div></div>
+ <div id="flash"></div>
+</div>
+<script>
+const W=1080,H=1920,DUR=73;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const back=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const el=x=>x===0||x===1?x:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1;
+const lerp=(a,b,x)=>a+(b-a)*x;
+let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const S={A:[0,6],B:[6,12],C:[12,17],D:[17,28],E:[28,37],F:[37,49],G:[49,61],H:[61,73]};
+const CUTS=[6,12,17,28,37,49,61];
+const BURSTS=[0.2,12.1,17.1,32.4,55,62.5];
+
+const P=[];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='particle';$('parts').appendChild(d);
+ P.push({d,a:R()*Math.PI*2,v:500+R()*900,sz:8+R()*22,col:['#ffd23f','#ff8a3d','#19d3a8','#4b8bff','#fff'][i%5],burst:i<45?0:1,dx:R(),dy:R(),ph:R()*6,b:i%BURSTS.length});}
+const RG=[];for(let i=0;i<3;i++){const r=document.createElement('div');r.className='ring';$('rings').appendChild(r);RG.push(r);}
+const BR=[];for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bar';$('bars').appendChild(b);BR.push({b,y:R()*H,w:200+R()*500,v:R(),col:['#ff8a3d','#19d3a8','#4b8bff','#ffd23f'][i%4]});}
+// pattern dots
+const PD=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=60+c*180,y=60+r*180;PD.push([x,y]);
+ const g=document.createElementNS('http://www.w3.org/2000/svg','circle');g.setAttribute('cx',x);g.setAttribute('cy',y);g.setAttribute('r',22);g.setAttribute('fill','#1b1b24');$('pdots').appendChild(g);}
+const PATH=[0,1,2,4,6,7,8];
+// ripples for taps
+for(let i=0;i<7;i++){const r=document.createElement('div');r.className='ripple';$('d_rip').appendChild(r);}
+
+function set(e,o){e=typeof e==='string'?$(e):e;for(const k in o){if(k==='o')e.style.opacity=o.o;else if(k==='tf')e.style.transform=o.tf;else e.style[k]=o[k];}}
+// generic pop-in element
+function pop(id,lt,d,dur=.55,dy=80,out=0){const a=back(p(lt,d,d+dur));set(id,{tf:`translateY(${(1-a)*dy}px) scale(${.7+.3*a})`,o:cl(a*2)*(1-out)});}
+function phoneIn(id,lt,len){const a=back(p(lt,0,.7)),o=eio(p(lt,len-.45,len));
+ set(id,{tf:`translateY(${(1-a)*1500+o*-200}px) rotateY(${Math.sin(lt*1.1)*7}deg) rotateX(${Math.cos(lt*.9)*4}deg) scale(${(.72+.08*cl(a))*(1-o*.5)}) rotateZ(${o*12}deg)`,o:1-o});}
+function badge(id,lt){const b=el(p(lt,.1,.8));set(id,{tf:`scale(${b}) rotate(${(1-cl(b))*-180}deg)`});}
+function capIn(id,lt,len,d=.3){const c=eo(p(lt,d,d+.5)),o=p(lt,len-.4,len);set(id,{tf:`translateY(${(1-c)*60}px)`,o:c*(1-o)});}
+function slide(a,b,lt,at){const q=eio(p(lt,at,at+.45));set(a,{tf:`translateX(${q*640}px)`});set(b,{tf:`translateX(${(1-q)*-640}px)`});}
+
+function render(t){
+ // ambient
+ const shake=Math.max(0,1-Math.min(...BURSTS.map(b=>t>=b?(t-b)/0.35:9)));
+ $('stage').style.transform=`translate(${Math.sin(t*90)*16*shake}px,${Math.cos(t*77)*16*shake}px)`;
+ set('b1',{left:(200+Math.sin(t*.5)*250)+'px',top:(100+Math.cos(t*.4)*200)+'px'});
+ set('b2',{left:(-100+Math.cos(t*.45)*200)+'px',top:(900+Math.sin(t*.35)*300)+'px'});
+ set('b3',{left:(500+Math.sin(t*.6)*200)+'px',top:(1300+Math.cos(t*.5)*200)+'px',o:t>61?.55:.25});
+ set('grid',{tf:`perspective(900px) rotateX(55deg) translateY(${(t*200)%120}px) scale(1.4)`,o:.6});
+ const spd=cl(Math.max(...CUTS.map(b=>1-Math.abs(t-b)/0.3)));
+ BR.forEach((o,i)=>{o.b.style.cssText=`position:absolute;border-radius:20px;left:${((t*3000*(0.6+o.v)+i*400)%(W+1200))-600}px;top:${o.y}px;width:${o.w}px;background:${o.col};opacity:${spd*.8};height:${10+o.v*20}px`;});
+ let lb=-9;BURSTS.forEach(b=>{if(t>=b)lb=b;});
+ RG.forEach((r,i)=>{const q=p(t,lb+i*.07,lb+i*.07+.9);const sz=lerp(80,1900,eo(q));r.style.width=r.style.height=sz+'px';r.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';r.style.opacity=q>0&&q<1?1-q:0;r.style.borderWidth=(18*(1-q)+2)+'px';r.style.borderColor=['#ffd23f','#19d3a8','#ff8a3d'][i];});
+ P.forEach(o=>{let x,y,op,s=o.sz;
+  if(o.burst===0){const q=p(t,lb,lb+1.4);const r=eo(q)*o.v;x=W/2+Math.cos(o.a)*r;y=H/2+Math.sin(o.a)*r+q*q*400;op=q>0&&q<1?1-q:0;}
+  else{x=o.dx*W+Math.sin(t*.8+o.ph)*60;y=((o.dy*H-t*70*(0.5+o.dx))%H+H)%H;op=.35;s*=.5;}
+  o.d.style.cssText=`position:absolute;border-radius:50%;left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${o.col};opacity:${op};box-shadow:0 0 ${s}px ${o.col}`;});
+ $('progf').style.width=(t/DUR*100)+'%';
+
+ for(const k in S){const [a,b]=S[k];$(k).style.display=(t>=a-.01&&t<b)?'block':'none';}
+ const L=k=>t-S[k][0], N=k=>S[k][1]-S[k][0];
+
+ // A hook
+ if(t<6){const lt=L('A'),len=6,o=eio(p(lt,len-.4,len));
+  pop('a1',lt,.15,.5,-80,o);
+  const a=back(p(lt,.35,.9));set('a2',{tf:`scale(${a*(1+Math.sin(lt*5)*.02)}) translateX(${(1-cl(a))*-900}px) skewX(${(1-cl(a))*20}deg)`,o:cl(a)*(1-o)});
+  pop('a3',lt,1.1,.5,100,o);pop('a4',lt,1.4,.5,100,o);
+  const g=el(p(lt,2.2,3));const gl=(lt>2.2&&lt<3.4)?Math.sin(lt*80)*14:0;
+  set('a5',{tf:`scale(${g}) translateX(${gl}px) rotate(${(1-cl(g))*-30}deg)`,o:cl(g*2)*(1-o),textShadow:`${gl}px 0 #19d3a8,${-gl}px 0 #ff8a3d`});
+  pop('a6',lt,3.6,.5,60,o);}
+ // B error
+ if(t>=6&&t<12){const lt=L('B'),len=N('B');phoneIn('bp',lt,len);capIn('bc',lt,len,1.2);pop('bt',lt,.2,.5,-80,eio(p(lt,len-.4,len)));
+  const w=$('warn');const gl=Math.sin(lt*60)*(lt%1.6<.25?12:0);w.style.transform=`translateX(${gl}px) scale(${1+Math.sin(lt*6)*.05})`;}
+ // C intro
+ if(t>=12&&t<17){const lt=L('C'),len=N('C'),o=eio(p(lt,len-.4,len));
+  pop('c1',lt,.1,.5,-80,o);const n=el(p(lt,.35,1.3));set('c2',{tf:`scale(${n}) rotate(${(1-cl(n))*-90}deg)`,o:cl(n*3)*(1-o)});pop('c3',lt,.7,.5,80,o);pop('c4',lt,1.2,.5,60,o);}
+ // D step1
+ if(t>=17&&t<28){const lt=L('D'),len=N('D');phoneIn('dp',lt,len);badge('dbadge',lt);capIn('dcap',lt,len);
+  const tp=p(lt,2.2,3.2);set('d_hl',{background:tp>0?'#fff4d6':'#fff',boxShadow:tp>0?'0 0 0 5px #ff9d2e':'0 4px 14px rgba(0,0,0,.05)',tf:`scale(${1+Math.sin(tp*Math.PI)*.06})`});
+  slide('d_s1','d_s2',lt,3.4);
+  $('dcap').innerHTML=lt<4.5?'افتح <b>الإعدادات</b> ← <b>هاتفي</b>':'اضغط <b>7 مرات</b> على <b>إصدار النظام</b>';
+  const c=$('dcap');if(lt>4.5&&lt<5){const q=eo(p(lt,4.5,4.9));c.style.transform=`translateY(${(1-q)*40}px)`;c.style.opacity=q;}
+  let taps=0;[...$('d_rip').children].forEach((r,i)=>{const a=5+i*.55;const q=p(lt,a,a+.5);if(lt>=a)taps=i+1;const s=lerp(20,260,eo(q));
+   r.style.cssText=`position:absolute;border-radius:50%;border:8px solid #ff8a3d;left:${280-s/2}px;top:${470-s/2}px;width:${s}px;height:${s}px;opacity:${q>0&&q<1?1-q:0}`;});
+  $('d_cnt').textContent='×'+taps;const cq=back(p(lt,5,5.4));set('d_cnt',{tf:`scale(${cl(cq)*(1+(taps&&lt<9.3?Math.max(0,.2-((lt-5)%.55)):0))})`,o:lt<5?0:1});
+  set('d_ver',{background:lt>5&&lt<9?'#fff4d6':'#fff',boxShadow:lt>5&&lt<9?'0 0 0 5px #ff9d2e':'none'});}
+ // E pattern
+ if(t>=28&&t<37){const lt=L('E'),len=N('E');phoneIn('ep',lt,len);badge('ebadge',lt);capIn('ecap',lt,len);
+  const q=p(lt,1.2,3.8)*(PATH.length-1);const pts=[];const done=Math.floor(q);
+  for(let i=0;i<=done&&i<PATH.length;i++)pts.push(PD[PATH[i]]);
+  if(done<PATH.length-1&&q>0){const a=PD[PATH[done]],b=PD[PATH[done+1]],f=q-done;pts.push([lerp(a[0],b[0],f),lerp(a[1],b[1],f)]);}
+  $('pline').setAttribute('points',lt<1.2?'':pts.map(x=>x.join(',')).join(' '));
+  [...$('pdots').children].forEach((c,i)=>{const on=PATH.slice(0,done+1).includes(i)&&lt>=1.2;c.setAttribute('fill',on?'#ff8a3d':'#1b1b24');c.setAttribute('r',on?30:22);});
+  const tq=back(p(lt,4.4,4.9));set('etoast',{tf:`translateX(-50%) translateY(${(1-tq)*120}px) scale(${.6+.4*cl(tq)})`,o:cl(tq*2)});
+  $('ecap').innerHTML=lt<4.4?'أدخل <b>رمز القفل</b> للتأكيد':'تم! صرت <b>مطور برامج</b> 🎉';}
+ // F step3
+ if(t>=37&&t<49){const lt=L('F'),len=N('F');phoneIn('fp',lt,len);badge('fbadge',lt);capIn('fcap',lt,len);
+  const t1=p(lt,2.5,3.6);set('f_hl1',{background:t1>0?'#fff4d6':'#fff',boxShadow:t1>0?'0 0 0 5px #ff9d2e':'0 4px 14px rgba(0,0,0,.05)',tf:`scale(${1+Math.sin(t1*Math.PI)*.06})`});
+  slide('f_s1','f_s2',lt,4);
+  const t2=p(lt,6.5,8);set('f_hl2',{background:t2>0?'#fff4d6':'#fff',boxShadow:t2>0?'0 0 0 5px #ff9d2e':'0 4px 14px rgba(0,0,0,.05)',tf:`scale(${1+Math.sin(cl(t2*1.5)*Math.PI)*.07})`});}
+ // G toggle
+ if(t>=49&&t<61){const lt=L('G'),len=N('G');phoneIn('gp',lt,len);badge('gbadge',lt);capIn('gcap',lt,len);
+  const q=eio(p(lt,4,4.5));$('g_tog').style.background=`rgb(${lerp(64,190,q)},${lerp(196,190,q)},${lerp(99,196,q)})`;$('g_k').style.right=lerp(10,84,q)+'px';
+  set('g_row',{boxShadow:lt>2.5?`0 0 0 ${5+Math.sin(lt*6)*2}px #ff9d2e`:'none'});
+  const big=el(p(lt,5.8,6.6)),bo=eio(p(lt,8.5,9));set('g_big',{tf:`translate(-50%,-50%) scale(${big*(1-bo)}) rotate(${(1-cl(big))*20}deg)`,o:cl(big*2)*(1-bo)});}
+ // H success
+ if(t>=61){const lt=L('H'),len=N('H');
+  const po=eio(p(lt,6.5,7));const a=back(p(lt,0,.7));
+  set('hp',{tf:`translateY(${(1-a)*1500}px) rotateY(${Math.sin(lt*1.1)*7}deg) scale(${(.72+.08*cl(a))*(1-po*.6)}) rotateZ(${po*-15}deg)`,o:1-po});
+  const ck=el(p(lt,1.3,2.1));set('hchk',{tf:`scale(${ck})`});$('hpath').setAttribute('stroke-dashoffset',260*(1-eo(p(lt,1.6,2.1))));
+  pop('h1',lt,1.6,.5,-80,po);capIn('hcap',lt,7,.3);
+  const fo=p(lt,len-.6,len);
+  const a2=back(p(lt,7,7.6));set('h2',{tf:`scale(${a2})`,o:cl(a2)*(1-fo)});
+  pop('h3',lt,7.5,.5,100,fo);pop('h4',lt,7.8,.5,100,fo);pop('h5',lt,8.6,.5,60,fo);}
+
+ const fl=Math.max(...CUTS.map(b=>1-Math.abs(t-b)/0.07));const f=$('flash');
+ if(t<.15){f.style.background='#000';f.style.opacity=1-t/.15;}
+ else if(t>DUR-.5){f.style.background='#000';f.style.opacity=p(t,DUR-.5,DUR);}
+ else{f.style.background='#fff';f.style.opacity=cl(fl)*.8;}
+}
+window.render=render;
+if(!/render=0/.test(location.search)){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
