@@ -23,9 +23,13 @@ Usage
 
 import argparse
 import json
+import os
 import re
 import sys
 import textwrap
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ig-reel"))
+import arabic                                     # noqa: E402
 
 LIMIT = 2200             # Instagram's hard caption limit.
 TRUNCATE = 125           # Roughly where the feed cuts to "... more".
@@ -35,7 +39,7 @@ HASHTAG_LIMIT = 5        # Instagram's cap per post or reel since 18 Dec 2025,
                          # rather than many generic ones, can improve both your
                          # content's performance and people's experience".
 
-HASHTAG_RE = re.compile(r"(?:^|\s)(#[A-Za-z0-9_]+)")
+HASHTAG_RE = re.compile(r"(?:^|\s)(#\w+)")
 MENTION_RE = re.compile(r"(?:^|\s)(@[A-Za-z0-9_.]+)")
 LINK_RE = re.compile(r"https?://\S+|\bwww\.\S+|\b[a-z0-9-]+\.(?:com|co|io|net|org|ai|app)/\S*",
                      re.IGNORECASE)
@@ -53,9 +57,41 @@ ASKS = [
     (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
 ]
 
+# Matched on normalised text, so any hamza or tashkeel spelling will do.
+ARABIC_ASKS = [
+    (arabic.pattern(r"\b[وف]?(?:اكتب|اكتبي|اكتبوا|علق|علقي|علقوا|حط|حطوا)\b[^.!؟\n]{0,40}(?:تعليق|كومنت)"
+                    r"|\b[وف]?(?:علق|علقي|علقوا) (?:ب|بكلمة)|\bكومنت ب"), "comment a keyword"),
+    (arabic.pattern(r"\b[وف]?(?:راسلني|راسلنا|راسلونا|راسلوني|ابعتلي|ابعتلنا|ابعتولنا|كلمني|كلمنا|تواصل معنا"
+                    r"|تواصلوا معنا|تواصل معي|تواصلوا معي)\b"
+                    r"|\b[وف]?(?:ارسل|أرسلوا|ابعت|ابعتوا)\b[^.!؟\n]{0,25}(?:خاص|رسالة|دي ام|دايركت|واتس)"), "DM me"),
+    (arabic.pattern(r"\b[وف]?(?:احفظ|احفظي|احفظوا)(?:(?:ه|ها|وه|وها)\b|\s+(?:هذا|هذه|هاد|هاي|هال\w+|المنشور|البوست|"
+                    r"الفيديو|الريل|المقطع|الكاروسيل|القائمة)\b)"), "save this"),
+    (arabic.pattern(r"\b[وف]?(?:شارك|شاركي|شاركوا)(?:ه|ها|وه|وها)?\s+(?:هذا|هذه|المنشور|البوست|الفيديو|الريل|مع|ل)"
+                    r"|\b[وف]?(?:أرسل|ابعت|أرسلي|ابعتي)(?:ه|ها)\b|\b[وف]?منشن(?:ي|وا)?\b"), "share this"),
+    (arabic.pattern(r"\b[وف]?(?:تابعني|تابعنا|تابعوني|تابعونا|تابعيني|فولو)\b|\b[وف]?(?:تابع|تابعوا) (?:ال)?(?:حساب|صفحة)"),
+     "follow"),
+    (arabic.pattern(r"(?:الرابط|رابط|اللينك|لينك)[^.!؟\n]{0,20}(?:بايو|نبذة|البروفايل|الملف الشخصي)"), "link in bio"),
+    (arabic.pattern(r"\b[وف]?(?:اسحب|اسحبي|اسحبوا|مرر) (?:يمين|يسار|لل|ل|إلى)|\bاضغط\w* (?:على|هنا)"), "swipe or tap"),
+    (arabic.pattern(r"\b[وف]?(?:أخبرني|أخبرنا|أخبرونا|احكيلي|احكولنا|قل لي|قلي|قولولنا)\b|\b[وف]?(?:ما|شو|وش|إيش|إيه) رأيك\w*"
+                    r"|\bشارك(?:نا|ني|ونا|وني) (?:رأي|آراء|تجرب)\w*|\b[وف]?(?:أيهما|أي واحد|أي واحدة)\b"), "answer a question"),
+    (arabic.pattern(r"\b[وف]?(?:احجز|احجزي|احجزوا)\b"
+                    # "sajjal" is also "he scored" and "40 people signed up".
+                    r"|\b[وف]?(?:سجل|سجلي|سجلوا|اشترك|اشتركي|اشتركوا)\s*(?:$|[.!،:\n]|(?:الآن|اليوم|معنا|هنا|"
+                    r"قبل|اسمك|عبر|من خلال|(?:في |ب)(?:ال)?(?:قناة|دورة|كورس|نشرة|موقع|رابط))(?!\w))"
+                    r"|\b[وف]?(?:للتسجيل|للحجز|للاستفسار)\b"), "register or book"),
+]
+
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",
                "#trending", "#instagood", "#love", "#follow", "#like4like", "#reels",
                "#reelsinstagram", "#viralreels", "#instadaily"}
+FILLER_TAGS |= {arabic.normalise(t) for t in (
+    "#اكسبلور", "#اكسبلورر", "#الاكسبلور", "#اكسبلور_انستقرام", "#اكسبلور_انستغرام", "#ترند", "#الترند",
+    "#ترندات", "#فولو", "#لايك", "#لايكات", "#متابعة", "#متابعين", "#انستقرام", "#انستغرام", "#انستا",
+    "#ريلز", "#ريلز_انستقرام", "#ريلز_انستغرام", "#فيديو", "#مشاهير", "#هاشتاق", "#هاشتاغ")}
+
+
+def concrete(text):
+    return arabic.concrete(text) if arabic.is_arabic(text) else CONCRETE_RE.findall(text)
 
 
 def visible_window(text, cut):
@@ -89,7 +125,11 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     window = visible_window(stripped, cut)
     truncated = chars > cut
     asks = [name for pattern, name in ASKS if pattern.search(stripped)]
-    filler = [t for t in tags if t.lower() in FILLER_TAGS]
+    if arabic.has_arabic(stripped):
+        plain = HASHTAG_RE.sub(" ", arabic.normalise(stripped))
+        asks += [name for pattern, name in ARABIC_ASKS
+                 if name not in asks and pattern.search(plain)]
+    filler = [t for t in tags if arabic.normalise(t.lower()) in FILLER_TAGS]
     keywords = [k.strip() for k in (keywords or []) if k.strip()]
 
     checks = []
@@ -113,9 +153,10 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     else:
         add("FIRST LINE", "PASS", f"{len(first_line)} characters, lands whole")
 
-    add("HOOK IS CONCRETE", "PASS" if CONCRETE_RE.search(window) else "WARN",
-        f"{len(CONCRETE_RE.findall(window))} number(s) or name(s) in the visible window"
-        + ("" if CONCRETE_RE.search(window) else " - nothing checkable before the tap"))
+    markers = concrete(window)
+    add("HOOK IS CONCRETE", "PASS" if markers else "WARN",
+        f"{len(markers)} number(s) or name(s) in the visible window"
+        + ("" if markers else " - nothing checkable before the tap"))
 
     if len(tags) > HASHTAG_LIMIT:
         add("HASHTAGS", "FAIL", f"{len(tags)} tags, over Instagram's cap of {HASHTAG_LIMIT}. "
@@ -155,10 +196,12 @@ def analyse(text, cut=TRUNCATE, keywords=None):
         + (" - reads as decoration" if density > 4 else ""))
 
     if keywords:
-        low = stripped.lower()
-        found = [k for k in keywords if k.lower() in low]
-        missing = [k for k in keywords if k.lower() not in low]
-        in_window = [k for k in found if k.lower() in window.lower()]
+        def fold(s):
+            return arabic.normalise(s.lower())
+        low = fold(stripped)
+        found = [k for k in keywords if fold(k) in low]
+        missing = [k for k in keywords if fold(k) not in low]
+        in_window = [k for k in found if fold(k) in fold(window)]
         status = "PASS" if not missing else ("WARN" if found else "FAIL")
         add("SEARCH TERMS", status,
             f"{len(found)}/{len(keywords)} present"

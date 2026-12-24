@@ -21,6 +21,11 @@ It prints the caption the way the feed prints it: the first 125 characters in a
 box, everything else behind the tap. Read that box before you read anything
 else you wrote.
 
+Arabic captions are linted the same way: Arabic hashtags count against the cap,
+Arabic asks are recognised ("اكتب كلمة ... في التعليقات", "احفظ المنشور",
+"الرابط في البايو", "سجّل الآن"), and search terms match whatever the hamza or
+ta marbuta spelling.
+
 ## First, decide which job this caption has
 
 This is the decision that ruins captions when it is skipped.

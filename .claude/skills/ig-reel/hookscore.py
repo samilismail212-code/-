@@ -23,6 +23,10 @@ Instagram shows it to. Trust the retention graph over this script.
 
 Each check returns 0 to 100. Higher is better.
 
+Arabic hooks are scored on the same five properties with the word lists and the
+speaking rate in arabic.py. The AUC figures above are for English only: the
+Arabic side has not been tested against view counts.
+
 Usage
   python3 hookscore.py hooks.txt              # one hook per line, ranked
   python3 hookscore.py --hook "I lost $18,000 on one missing contract."
@@ -35,6 +39,8 @@ import json
 import re
 import statistics
 import sys
+
+import arabic
 
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 NUMBER_RE = re.compile(
@@ -115,6 +121,8 @@ def clamp(n):
 
 def words(text):
     # "$18,000" is one word when it is spoken, so it is one word here too.
+    if arabic.is_arabic(text):
+        return arabic.tokens(text)
     return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
 
 
@@ -122,25 +130,32 @@ def check_length(text):
     """A hook has to land before the thumb moves. Roughly two seconds."""
     w = words(text)
     n = len(w)
-    secs = n / 2.75                      # ~165 words per minute, spoken
-    chars = len(text.strip())
-    if 5 <= n <= 12:
-        score = 100.0
-    elif n < 5:
-        score = clamp(100 - (5 - n) * 20)
+    if arabic.is_arabic(text):           # the same seconds, in fewer, longer words
+        low, high, over, rate = 3, 8, 16, arabic.WPM / 60
     else:
-        score = clamp(100 - (n - 12) * 11)
+        low, high, over, rate = 5, 12, 11, 2.75     # ~165 words per minute, spoken
+    secs = n / rate
+    chars = len(text.strip())
+    if low <= n <= high:
+        score = 100.0
+    elif n < low:
+        score = clamp(100 - (low - n) * 20)
+    else:
+        score = clamp(100 - (n - high) * over)
     if chars > 60:                       # two lines of big on-screen text
         score -= 12
-    return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
+    return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want {low}-{high} words)"
 
 
 def check_specificity(text):
     """One concrete thing beats three abstract ones."""
-    nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
-    propers = set(PROPER_RE.findall(text))
-    low = [w.lower().strip("'’") for w in words(text)]
-    spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
+    if arabic.is_arabic(text):
+        nums, propers, spoken = arabic.concrete(text), set(), []
+    else:
+        nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
+        propers = set(PROPER_RE.findall(text))
+        low = [w.lower().strip("'’") for w in words(text)]
+        spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
@@ -150,9 +165,12 @@ def check_specificity(text):
 
 def check_stakes(text):
     """Tension, cost, negation. Something the viewer might lose."""
-    w = [x.lower().strip("'’") for x in words(text)]
-    hits = [x for x in w if x in STAKES]
-    markers = sorted(set(hits))
+    if arabic.is_arabic(text):
+        markers = arabic.stakes(text)
+    else:
+        w = [x.lower().strip("'’") for x in words(text)]
+        hits = [x for x in w if x in STAKES]
+        markers = sorted(set(hits))
     if re.search(r"\$\s?\d", text):
         markers.append("a price")
     n = len(markers)
@@ -171,23 +189,30 @@ def check_frontload(text):
     opener = " ".join(low[:2])
     penalty = 0
     hit_opener = None
-    for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
-            penalty, hit_opener = 30, weak
-            break
     payload = None
-    for i, token in enumerate(low):
-        if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
-                or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
-            payload = i
-            break
+    early, late = 3, 6
+    if arabic.is_arabic(text):
+        early, late = 2, 4               # the same moment at the Arabic rate
+        hit_opener = arabic.weak_opener(text)
+        penalty = 30 if hit_opener else 0
+        payload = arabic.payload_at(text)
+    else:
+        for weak in WEAK_OPENERS:
+            if opener.startswith(weak) or low[0] == weak:
+                penalty, hit_opener = 30, weak
+                break
+        for i, token in enumerate(low):
+            if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
+                    or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
+                payload = i
+                break
     if payload is None:
         base = 30.0
         where = "no payload word anywhere in the line"
-    elif payload <= 3:
+    elif payload <= early:
         base = 100.0
         where = f"payload at word {payload + 1}"
-    elif payload <= 6:
+    elif payload <= late:
         base = 70.0
         where = f"payload at word {payload + 1}, could move forward"
     else:
@@ -199,6 +224,8 @@ def check_frontload(text):
 
 def check_address(text):
     """Aimed at one viewer, or floating in the air."""
+    if arabic.is_arabic(text):
+        return arabic.address(text)
     low = text.lower()
     w = [x.lower().strip("'’") for x in words(text)]
     if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
@@ -222,6 +249,7 @@ def run(text):
         "ADDRESS": check_address(text),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
+    flags += arabic.dealbreakers(text)
     scores = [results[c][0] for c in CHECKS]
     # The weakest property caps the hook, same logic as detect.py: one bad
     # property is enough for the thumb to keep moving.

@@ -27,6 +27,18 @@ vocabulary that only shows up in captions and voiceovers. It is meant to be
 edited. If the user has a word they always use that the lexicon strips, take it
 out of the file.
 
+## Arabic drafts
+
+Same commands. `slop.ar.json` is added on top of `slop.json`: phrases that can
+be cut or swapped safely, stock phrases that are only flagged, and Arabic
+structural tells such as "ليس مجرد X، بل Y" and "هل تبحث عن...؟". Flagged
+phrases are yours to rewrite, because swapping one word in Arabic breaks the
+agreement of the words around it. An em dash becomes "،", and direction marks
+around numbers are kept on purpose.
+
+Do not push a formal draft into dialect, or the reverse, to raise the score.
+The register is the user's choice.
+
 ## Why this matters more on Instagram than it looks
 
 Captions are short and scripts get said out loud. A written-sounding line in a

@@ -22,6 +22,17 @@ python3 hookscore.py --hook "one line"      # score a single one
 python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 ```
 
+**Arabic works in all three.** The tools detect it on their own, nothing to
+pass. An Arabic script is timed at 110 words a minute instead of 165, so a hook
+gets 3 to 8 words, not 5 to 12. Each formula in `hooks.json` has an
+`example_ar`. Write from that shape, in the user's own dialect, rather than
+translating the English line. Two limits to say out loud: the 110 is an average,
+so time the user once and pass `--wpm`, and the hook score was only ever tested
+against real views in English.
+
+If the user's city, brand or course name is not being counted as concrete, add
+it to `NAMES` in `arabic.py`. Arabic has no capitals to spot it by.
+
 ## Before you write
 
 1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice

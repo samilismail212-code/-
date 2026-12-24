@@ -18,6 +18,12 @@ Structural tells (rule-of-three, "not just X, it's Y", hashtag walls) are
 REPORTED, never auto-rewritten - rewriting a sentence's shape needs judgement,
 so that is the model's job, not a regex's.
 
+Arabic text goes through the same passes with slop.ar.json on top. Two things
+differ: an em dash becomes an Arabic comma, and direction marks are left alone,
+because in right-to-left text they are holding numbers and names in place.
+Stock Arabic words are reported rather than swapped, since the words around
+them would no longer agree.
+
 Usage
   python3 humanize.py draft.txt
   python3 humanize.py draft.txt --report
@@ -35,9 +41,13 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
+LEX_AR = os.path.join(HERE, "slop.ar.json")
+
+sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
+import arabic                                     # noqa: E402
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
-SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
+SENT_RE = re.compile(r"[^.!?؟\n]+[.!?؟]*")
 
 
 def load_lexicon(path=LEX):
@@ -73,8 +83,11 @@ def restore_urls(text, found):
 def pass_invisible(text, lex):
     """Delete or space-normalise invisible characters. Returns (text, hits)."""
     hits = []
+    keep = arabic.FUNCTIONAL if arabic.has_arabic(text) else ()
     for entry in lex["invisible"]:
         cp = _cp(entry["cp"])
+        if cp in keep:
+            continue
         if isinstance(cp, tuple):
             pattern = "[" + re.escape(chr(cp[0])) + "-" + re.escape(chr(cp[1])) + "]"
         else:
@@ -85,11 +98,11 @@ def pass_invisible(text, lex):
                          "action": entry["action"]})
             text = re.sub(pattern, "" if entry["action"] == "delete" else " ", text)
     # Any remaining Cf (format) character is invisible by definition.
-    stray = [c for c in text if unicodedata.category(c) == "Cf"]
+    stray = {c for c in text if unicodedata.category(c) == "Cf" and ord(c) not in keep}
     if stray:
-        hits.append({"name": "other invisible format chars", "count": len(stray),
-                     "action": "delete"})
-        text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+        hits.append({"name": "other invisible format chars",
+                     "count": sum(text.count(c) for c in stray), "action": "delete"})
+        text = "".join(c for c in text if c not in stray)
     return text, hits
 
 
@@ -103,16 +116,19 @@ def pass_typographic(text, lex):
         hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
         if ch == "—":
             # " word — word " and "word—word" both collapse to a comma + space.
-            text = re.sub(r"\s*—\s*", ", ", text)
+            text = re.sub(r"\s*—\s*", lambda m: arabic.comma_at(m.string, m.start()), text)
         elif ch == "–":
             text = re.sub(r"\s*–\s*(?=\d)", "-", text)      # 5–10  -> 5-10
-            text = re.sub(r"\s+–\s+", ", ", text)            # used as em dash
+            text = re.sub(r"\s+–\s+",                        # used as em dash
+                          lambda m: arabic.comma_at(m.string, m.start()), text)
             text = text.replace("–", "-")
         else:
             text = text.replace(ch, entry["to"])
     # A comma inserted before existing punctuation reads wrong.
     text = re.sub(r",\s*([,.;:!?])", r"\1", text)
     text = re.sub(r",\s*\n", "\n", text)
+    text = re.sub(r"،\s*([،؛؟.:!?])", r"\1", text)
+    text = re.sub(r"،[ \t]*(?=\n|$)", "", text)
     return text, hits
 
 
@@ -141,6 +157,8 @@ def pass_lexical(text, lex):
         hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
                      "count": len(found), "family": entry["family"]})
         text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
+    text, more = lexical_arabic(text)
+    hits += more
     # Clean up after deletions. Deleting a whole clause leaves orphaned
     # punctuation behind ("system. ." or a line that now opens on a comma),
     # and that reads worse than the slop did.
@@ -164,8 +182,48 @@ def pass_lexical(text, lex):
     return text, hits
 
 
+def lexical_arabic(text):
+    """The Arabic phrases that can go without breaking the sentence."""
+    if not arabic.has_arabic(text):
+        return text, []
+    hits = []
+    for entry in sorted(load_lexicon(LEX_AR)["phrases"],
+                        key=lambda e: len(e["find"]), reverse=True):
+        # An attached wa- stays on the replacement and goes with a deletion.
+        # "kama anna" already means "and also", so it does not take one.
+        repl = entry["replace"]
+        keep_and = repl and not repl.startswith("كما ")
+        text, n = arabic.phrase(entry["find"]).subn(
+            lambda m: (m.group(1) if keep_and else "") + repl, text)
+        if n:
+            hits.append({"find": entry["find"], "replace": repl or "(deleted)",
+                         "count": n, "family": entry["family"]})
+    text = re.sub(r"(?m)^[ \t]*[،؛][ \t]*", "", text)
+    text = re.sub(r"([.!؟:])\s*[،؛]\s*", r"\1 ", text)
+    text = re.sub(r"[ \t]+([،؛؟])", r"\1", text)
+    text = re.sub(r"،\s*([،؛؟.!])", r"\1", text)
+    text = re.sub(r"؟[ \t]*\.", "؟", text)
+    return text, hits
+
+
+def flags_arabic(text):
+    if not arabic.has_arabic(text):
+        return []
+    lex, flags = load_lexicon(LEX_AR), []
+    for entry in lex["flags"]:
+        n = len(arabic.phrase(entry["find"]).findall(text))
+        if n:
+            flags.append({"name": f"Stock phrase: {entry['find']}", "count": n, "fix": entry["fix"]})
+    norm = arabic.normalise(text)
+    for s in lex["structures"]:
+        n = len(arabic.pattern(s["regex"]).findall(norm))
+        if n:
+            flags.append({"name": s["name"], "count": n, "fix": s["fix"]})
+    return flags
+
+
 def scan_structures(text, lex):
-    flags = []
+    flags = flags_arabic(text)
     for s in lex["structures"]:
         try:
             pattern = re.compile(s["regex"], re.MULTILINE)

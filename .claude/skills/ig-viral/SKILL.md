@@ -115,6 +115,9 @@ account	followers	median	views	hook
 python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
+Arabic hooks go in the same file, exactly as spoken, and are classified with the
+`match_ar` patterns. Arabic digits in the number columns are fine.
+
 It computes the outlier multiple, names the hook formula using the same 26
 formulas `/ig-reel` writes from, scores each hook with `hookscore.py`, and
 prints what separates the top third from the bottom third.

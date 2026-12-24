@@ -14,6 +14,9 @@ numbers too - but the only honest claim is the one on this line.
 
 Each check returns a HUMAN score from 0 to 100. Higher is better.
 
+Arabic drafts run the same five checks against slop.ar.json and the lists in
+arabic.py. Arabic has no contractions, so VOICE leans on person and structure.
+
 Usage
   python3 detect.py draft.txt
   pbpaste | python3 detect.py -
@@ -31,8 +34,12 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
+LEX_AR = os.path.join(HERE, "slop.ar.json")
 
-SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
+sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
+import arabic                                     # noqa: E402
+
+SENT_RE = re.compile(r"[^.!?؟\n]+[.!?؟]*")
 WORD_RE = re.compile(r"[A-Za-z']+")
 CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
 PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
@@ -56,7 +63,13 @@ def sentences(text):
 
 
 def words(text):
+    if arabic.is_arabic(text):
+        return [t for t in arabic.tokens(text) if not t[0].isdigit()]
     return WORD_RE.findall(text)
+
+
+def arabic_lexicon():
+    return json.load(open(LEX_AR, encoding="utf-8"))
 
 
 def check_burstiness(text):
@@ -76,10 +89,14 @@ def check_specificity(text):
     if len(w) < 25:
         return 50.0, "too short to judge"
     per100 = 100 / len(w)
-    hits = len(NUMBERS.findall(text)) + len(set(PROPER.findall(text)))
+    if arabic.is_arabic(text):
+        # No capitals means fewer names found. Arabic tweets average 3.7.
+        hits, human, want = len(arabic.concrete(text)), 4.0, 3
+    else:
+        hits, human, want = len(NUMBERS.findall(text)) + len(set(PROPER.findall(text))), 6.0, 4
     density = hits * per100
-    score = scale(density, human=6.0, machine=0.5)
-    return score, f"{hits} concrete markers, {density:.1f} per 100 words (want 4+)"
+    score = scale(density, human=human, machine=0.5)
+    return score, f"{hits} concrete markers, {density:.1f} per 100 words (want {want}+)"
 
 
 def check_slop(text, lex):
@@ -95,6 +112,13 @@ def check_slop(text, lex):
         if n:
             hits += n
             found.append(entry["find"])
+    if arabic.has_arabic(text):
+        ar = arabic_lexicon()
+        for entry in ar["phrases"] + ar["flags"]:
+            n = len(arabic.phrase(entry["find"]).findall(text))
+            if n:
+                hits += n
+                found.append(entry["find"])
     density = hits * 100 / len(w)
     score = scale(density, human=0.0, machine=4.0)
     detail = f"{hits} stock terms, {density:.1f} per 100 words"
@@ -105,7 +129,8 @@ def check_slop(text, lex):
 
 def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
-    invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
+    keep = arabic.FUNCTIONAL if arabic.has_arabic(text) else ()
+    invisible = sum(1 for c in text if unicodedata.category(c) == "Cf" and ord(c) not in keep)
     em = text.count("—")
     curly = sum(text.count(c) for c in "‘’“”")
     ellip = text.count("…")
@@ -136,16 +161,29 @@ def check_voice(text, lex):
         if n:
             tells += n
             names.append(s["id"])
+    if arabic.has_arabic(text):
+        norm = arabic.normalise(text)
+        for s in arabic_lexicon()["structures"]:
+            n = len(arabic.pattern(s["regex"]).findall(norm))
+            if n:
+                tells += n
+                names.append(s["id"])
     bullets = [len(b.split()) for b in re.findall(r"(?m)^\s*[-*•]\s+(.+)$", text)]
     uniform = (len(bullets) >= 3 and statistics.pstdev(bullets) < 1.6)
     score = (scale(contractions, human=3.0, machine=0.0) * 0.35
              + scale(person, human=8.0, machine=1.0) * 0.35
              + clamp(100 - tells * 22) * 0.30)
+    if arabic.is_arabic(text):
+        person = arabic.person_count(text) * per100
+        # Dialect tweets run 5 to 7 here, news-style Arabic about 3.
+        score = scale(person, human=6.0, machine=1.0) * 0.5 + clamp(100 - tells * 22) * 0.5
     if uniform:
         score -= 12
         names.append("uniform-bullets")
     detail = (f"{contractions:.1f} contractions, {person:.1f} personal pronouns "
               f"per 100 words, {tells} structural tell(s)")
+    if arabic.is_arabic(text):
+        detail = f"{person:.1f} first or second person per 100 words, {tells} structural tell(s)"
     if names:
         detail += " [" + ", ".join(names[:4]) + "]"
     return clamp(score), detail
@@ -216,7 +254,7 @@ def main():
         })
 
     if args.json:
-        print(json.dumps(payload if args.compare else payload[0], indent=2))
+        print(json.dumps(payload if args.compare else payload[0], indent=2, ensure_ascii=False))
         return
 
     for (name, text), p in zip(targets, payload):

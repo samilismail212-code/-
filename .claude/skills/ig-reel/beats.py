@@ -12,6 +12,7 @@ The timings are an estimate from word count at a words-per-minute rate. They
 are close enough to plan an edit and not a substitute for recording it. Set
 your own rate with --wpm once you have timed yourself reading a script out
 loud: most people land between 150 and 200, and the default here is 165.
+A script in Arabic defaults to 110 instead, because Arabic words are longer.
 
 Usage
   python3 beats.py script.txt
@@ -26,8 +27,10 @@ import json
 import re
 import sys
 
+import arabic
+
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
-SENT_RE = re.compile(r"[^.!?]+[.!?]*")
+SENT_RE = re.compile(r"[^.!?؟]+[.!?؟]*")
 CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
 STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "for",
@@ -44,7 +47,13 @@ ABSTRACT_RUN = 3         # beats in a row with nothing checkable in them.
 
 def words(text):
     # "$18,000" is one word when it is spoken, so it is one word here too.
+    if arabic.is_arabic(text):
+        return arabic.tokens(text)
     return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+
+
+def concrete(text):
+    return len(arabic.concrete(text) if arabic.is_arabic(text) else CONCRETE_RE.findall(text))
 
 
 def pretty(token):
@@ -82,7 +91,8 @@ def split_beats(raw, wps):
     return beats
 
 
-def analyse(raw, wpm=165, target=None):
+def analyse(raw, wpm=None, target=None):
+    wpm = wpm or (arabic.WPM if arabic.is_arabic(raw) else 165)
     wps = wpm / 60.0
     beats = split_beats(raw, wps)
     if not beats:
@@ -98,7 +108,7 @@ def analyse(raw, wpm=165, target=None):
             "dur": round(dur, 2),
             "words": n,
             "text": text,
-            "concrete": len(CONCRETE_RE.findall(text)),
+            "concrete": concrete(text),
             "label": "",
             "flags": [],
         })
@@ -149,6 +159,10 @@ def analyse(raw, wpm=165, target=None):
     first = {w.lower() for w in words(rows[0]["text"]) if w.lower() not in STOPWORDS}
     last = {w.lower() for w in words(rows[-1]["text"]) if w.lower() not in STOPWORDS}
     loop = sorted(pretty(w) for w in first & last)
+    if arabic.is_arabic(raw):
+        # "al-aqd" at the start and "aqdak" at the end are the same word.
+        a, b = arabic.content_words(rows[0]["text"]), arabic.content_words(rows[-1]["text"])
+        loop = sorted({pretty(a[k]) for k in a.keys() & b.keys()})
     if loop:
         notes.append(f"Loops: the last beat repeats \"{', '.join(loop[:3])}\" from the hook. "
                      "Second watches are free reach.")
@@ -194,7 +208,8 @@ def render(a, out=sys.stdout):
 def main():
     ap = argparse.ArgumentParser(description="Time a Reel script into a beat sheet.")
     ap.add_argument("input", nargs="?", default="-", help="script file, or - for stdin")
-    ap.add_argument("--wpm", type=float, default=165, help="speaking rate (default 165)")
+    ap.add_argument("--wpm", type=float,
+                    help=f"speaking rate (default 165, or {arabic.WPM} for an Arabic script)")
     ap.add_argument("--target", type=float, help="target length in seconds")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()

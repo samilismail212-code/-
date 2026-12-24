@@ -38,9 +38,10 @@ WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 
 try:                                              # optional: score the hooks too
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
+    import arabic                                 # noqa: E402
     from hookscore import run as score_hook       # noqa: E402
 except Exception:                                 # ig-viral copied on its own
-    score_hook = None
+    score_hook = arabic = None
 
 
 def load_formulas(path):
@@ -51,14 +52,24 @@ def load_formulas(path):
     by_id = {h["id"]: h for h in d["hooks"]}
     order = d.get("classify_order") or sorted(by_id)
     return [(by_id[i]["id"], by_id[i]["name"],
-             re.compile(by_id[i]["match"], re.IGNORECASE)) for i in order if i in by_id]
+             re.compile(by_id[i]["match"], re.IGNORECASE),
+             arabic.pattern(by_id[i]["match_ar"], re.IGNORECASE)
+             if arabic and "match_ar" in by_id[i] else None) for i in order if i in by_id]
+
+
+def is_arabic(text):
+    return bool(arabic) and arabic.is_arabic(text)
 
 
 def classify(hook, formulas):
     if not formulas:
         return None, "unclassified"
-    for fid, name, pattern in formulas:
-        if pattern.search(hook):
+    in_arabic = is_arabic(hook)
+    if in_arabic:
+        hook = arabic.normalise(hook)
+    for fid, name, english, arabic_pattern in formulas:
+        pattern = arabic_pattern if in_arabic else english
+        if pattern and pattern.search(hook):
             return fid, name
     return None, "unclassified"
 
@@ -98,7 +109,8 @@ def analyse(rows, formulas):
         r["baseline"] = base
         r["outlier"] = round(r["views"] / base, 2) if base else None
         r["formula_id"], r["formula"] = classify(r["hook"], formulas)
-        r["words"] = len(WORD_RE.findall(r["hook"]))
+        r["words"] = len(arabic.tokens(r["hook"]) if is_arabic(r["hook"])
+                         else WORD_RE.findall(r["hook"]))
         if score_hook:
             _, overall, verdict, _ = score_hook(r["hook"])
             r["hook_score"], r["hook_verdict"] = round(overall, 1), verdict
