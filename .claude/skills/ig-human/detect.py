@@ -38,6 +38,7 @@ LEX_AR = os.path.join(HERE, "slop.ar.json")
 
 sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
 import arabic                                     # noqa: E402
+from humanize import EMOJI_SEQ_RE                 # noqa: E402
 
 SENT_RE = re.compile(r"[^.!?؟\n]+[.!?؟]*")
 WORD_RE = re.compile(r"[A-Za-z']+")
@@ -130,7 +131,8 @@ def check_slop(text, lex):
 def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
     keep = arabic.FUNCTIONAL if arabic.has_arabic(text) else ()
-    invisible = sum(1 for c in text if unicodedata.category(c) == "Cf" and ord(c) not in keep)
+    invisible = sum(1 for c in EMOJI_SEQ_RE.sub("", text)
+                    if unicodedata.category(c) == "Cf" and ord(c) not in keep)
     em = text.count("—")
     curly = sum(text.count(c) for c in "‘’“”")
     ellip = text.count("…")

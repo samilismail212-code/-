@@ -46,6 +46,14 @@ LEX_AR = os.path.join(HERE, "slop.ar.json")
 sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
 import arabic                                     # noqa: E402
 
+# Some emoji are several characters held together by invisible ones: a teacher is
+# woman + joiner + school, the flag of England is a black flag + tag letters.
+# Those are what the emoji keyboard types, so they are not a fingerprint.
+_EMOJI = "[\U0001F000-\U0001FAFF\u2190-\u2BFF][\uFE0F\U0001F3FB-\U0001F3FF]*"
+EMOJI_SEQ_RE = re.compile(
+    f"{_EMOJI}(?:\u200D{_EMOJI})+"
+    "|\U0001F3F4[\U000E0030-\U000E0039\U000E0061-\U000E007A]{3,6}\U000E007F")
+
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 SENT_RE = re.compile(r"[^.!?؟\n]+[.!?؟]*")
 
@@ -83,6 +91,8 @@ def restore_urls(text, found):
 def pass_invisible(text, lex):
     """Delete or space-normalise invisible characters. Returns (text, hits)."""
     hits = []
+    emoji = EMOJI_SEQ_RE.findall(text)
+    text = EMOJI_SEQ_RE.sub("\x01", text)
     keep = arabic.FUNCTIONAL if arabic.has_arabic(text) else ()
     for entry in lex["invisible"]:
         cp = _cp(entry["cp"])
@@ -103,6 +113,8 @@ def pass_invisible(text, lex):
         hits.append({"name": "other invisible format chars",
                      "count": sum(text.count(c) for c in stray), "action": "delete"})
         text = "".join(c for c in text if c not in stray)
+    for seq in emoji:
+        text = text.replace("\x01", seq, 1)
     return text, hits
 
 
